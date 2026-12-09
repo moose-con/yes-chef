@@ -1,5 +1,5 @@
 import { useStore } from '../lib/store';
-import { lessonProgress, lockState, missingEquipment, moduleStats } from '../lib/progress';
+import { lessonProgress, lockState, missingEquipment, moduleStats, withSettings } from '../lib/progress';
 import { href } from '../lib/router';
 import { LESSON_BY_ID, MODULES, MODULE_BY_ID } from '../content/curriculum';
 import { SKILL_BY_ID } from '../content/skills';
@@ -7,7 +7,8 @@ import { EQUIPMENT_NAME } from '../content/equipment';
 import { Empty, LevelTag, StatusTag, minutes } from '../components/ui';
 
 export function Course() {
-  const { progress } = useStore();
+  const { progress, update } = useStore();
+  const guided = progress.settings.unlockMode === 'guided';
   return (
     <div className="page">
       <div className="kicker">The course</div>
@@ -15,6 +16,25 @@ export function Course() {
       <p className="muted">
         Thirteen modules. French bistro is the spine, the World Road branches out, and the Capstone is your graduation dinner.
       </p>
+      <div className="unlock-bar card">
+        <div>
+          <strong>{guided ? 'Guided path' : 'Free browsing'}</strong>
+          <p className="small muted">
+            {guided
+              ? 'Lessons open when the skills they build on are at least Practicing.'
+              : 'Every lesson is open. Your progress and skills still record as normal.'}
+          </p>
+        </div>
+        <label className="switch">
+          <input
+            type="checkbox"
+            checked={guided}
+            onChange={() => update((p) => withSettings(p, { unlockMode: guided ? 'free' : 'guided' }))}
+            aria-label="Guided path: unlock lessons in order"
+          />
+          <span aria-hidden />
+        </label>
+      </div>
       <ol className="module-list">
         {MODULES.map((m) => {
           const s = moduleStats(progress, m.id);

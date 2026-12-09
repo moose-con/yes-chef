@@ -4,6 +4,7 @@ import { href } from '../lib/router';
 import { Empty, SkillChip, minutes } from '../components/ui';
 import { useStore } from '../lib/store';
 import { mastery } from '../lib/progress';
+import { SKILL_BY_ID } from '../content/skills';
 
 export function RecipeView({ id }: { id: string }) {
   const { progress } = useStore();
@@ -50,7 +51,56 @@ export function RecipeView({ id }: { id: string }) {
           </ol>
         </section>
       </div>
-      <p className="muted small">Techniques: {r.techniques.join(', ')} · Season: {r.season.join(', ')}</p>
+      <section className="card tag-table">
+        <h2>Tags</h2>
+        <dl>
+          <dt>Technique</dt>
+          <dd>{r.techniques.join(', ')}</dd>
+          <dt>Cuisine</dt>
+          <dd>{r.cuisine}</dd>
+          {r.protein && (
+            <>
+              <dt>Protein</dt>
+              <dd>{r.protein}</dd>
+            </>
+          )}
+          {r.vegetable?.length ? (
+            <>
+              <dt>Vegetable</dt>
+              <dd>{r.vegetable.join(', ')}</dd>
+            </>
+          ) : null}
+          <dt>Season</dt>
+          <dd>{r.season.length === 4 ? 'All year' : r.season.join(', ')}</dd>
+          <dt>Difficulty</dt>
+          <dd>{r.difficulty}</dd>
+          <dt>Time</dt>
+          <dd>{minutes(r.timeMinutes)}</dd>
+          <dt>Proves</dt>
+          <dd>
+            {r.provesSkillIds.map((s, i) => (
+              <span key={s}>
+                {i > 0 && ', '}
+                <a href={href('skill', s)}>{SKILL_BY_ID[s]?.name ?? s}</a>
+              </span>
+            ))}
+          </dd>
+          <dt>Used in</dt>
+          <dd>
+            {usedIn.map((l, i) => (
+              <span key={l.id}>
+                {i > 0 && ', '}
+                <a href={href('lesson', l.id)}>
+                  {l.number} {l.title}
+                </a>
+              </span>
+            ))}
+          </dd>
+        </dl>
+      </section>
+      <a className="btn" href={href('recipes')}>
+        Browse the recipe library
+      </a>
     </div>
   );
 }

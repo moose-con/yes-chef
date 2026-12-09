@@ -10,12 +10,16 @@ import { Onboarding } from './screens/Onboarding';
 import { Placeholder } from './screens/Placeholder';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { SyncSetup } from './screens/SyncSetup';
+import { SkillMap, SkillView } from './screens/SkillMap';
+import { RecipeLibrary } from './screens/RecipeLibrary';
+import { Search } from './screens/Search';
 
 const NAV: [string, string, string][] = [
   ['', 'Home', '⌂'],
   ['course', 'Course', '☰'],
   ['skills', 'Passport', '★'],
   ['recipes', 'Recipes', '❦'],
+  ['search', 'Search', '⌕'],
   ['settings', 'Settings', '⚙']
 ];
 
@@ -63,11 +67,23 @@ export function App() {
     case 'sync':
       screen = <SyncSetup />;
       break;
+    case 'skills':
+      screen = <SkillMap />;
+      break;
+    case 'skill':
+      screen = <SkillView key={arg} id={arg} />;
+      break;
+    case 'recipes':
+      screen = <RecipeLibrary />;
+      break;
+    case 'search':
+      screen = <Search />;
+      break;
     default:
       screen = <Placeholder which={section} />;
   }
 
-  const active = section === 'module' || section === 'lesson' ? 'course' : section === 'recipe' ? 'recipes' : section === 'sync' ? 'settings' : section ?? '';
+  const active = section === 'module' || section === 'lesson' ? 'course' : section === 'recipe' ? 'recipes' : section === 'skill' ? 'skills' : section === 'sync' ? 'settings' : section ?? '';
 
   return (
     <div className="shell">
