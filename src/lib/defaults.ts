@@ -20,7 +20,10 @@ export const DEFAULT_SETTINGS: Settings = {
   sessionsPerWeek: 3,
   goals: [GOAL_OPTIONS[0], GOAL_OPTIONS[1], GOAL_OPTIONS[5]],
   unlockMode: 'guided',
-  theme: 'system'
+  theme: 'system',
+  aiEnabled: true,
+  aiEndpoint: 'http://localhost:11434',
+  aiModel: 'deepseek-r1:32b'
 };
 
 export function freshProgress(): Progress {

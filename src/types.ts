@@ -82,13 +82,71 @@ export interface Recipe {
   provesSkillIds: string[];
 }
 
+// ---- Capstone (§8, §13) ----
+
+export type CourseRole = 'starter' | 'middle' | 'main' | 'dessert';
+export type Dietary = 'vegetarian' | 'pescatarian' | 'gluten-free' | 'dairy-free';
+
+export interface CapstoneConstraints {
+  courses: 3 | 4;
+  cuisine: string; // '' = any
+  timeBudget: number; // day-of hands-on minutes, 0 = no limit
+  dietary: Dietary[];
+  guests: number;
+}
+
+export interface CapstoneCourse {
+  role: CourseRole;
+  recipeId: string;
+  sideIds: string[];
+  why: string;
+  garnish?: string;
+  serveAt: number; // minutes after the first course goes out
+}
+
+export interface ServiceStep {
+  id: string;
+  phase: 'day-before' | 'morning' | 'service';
+  at: number; // minutes relative to the first course (negative = before); ignored for day-before
+  course?: number; // index into courses
+  kind: 'prep' | 'setup' | 'fire' | 'plate' | 'reset';
+  text: string;
+}
+
+export interface MenuCheck {
+  label: string;
+  pass: boolean;
+  detail?: string;
+}
+
+export interface ServiceRun {
+  startedAt: string;
+  speed: number; // 1 = real time; 10/60 = rehearsal
+  startSim: number; // sim minute when the run started (relative to first course)
+  pausedAt?: string;
+  pausedTotalMs: number;
+  ticks: Record<string, number>; // step id → sim minute when ticked
+  finishedAt?: string;
+  notes: string;
+}
+
 export interface Capstone {
   id: string;
+  title: string;
   theme: string;
   ingredients: string[];
-  constraints: Record<string, unknown>;
-  courses: unknown[];
+  constraints: CapstoneConstraints;
+  courses: CapstoneCourse[];
+  steps: ServiceStep[];
+  checks: MenuCheck[];
+  warnings: string[];
+  engine: 'ai' | 'rules';
+  model?: string;
+  dinnerTime: string; // "19:00": when the first course goes out
+  service?: ServiceRun;
   createdAt: string;
+  updatedAt: string;
+  deleted?: boolean;
 }
 
 // ---- User state (stored locally) ----
@@ -124,6 +182,10 @@ export interface Settings {
   goals: string[];
   unlockMode: UnlockMode;
   theme: Theme;
+  /** Capstone AI (§8): local Ollama running DeepSeek R1. */
+  aiEnabled: boolean;
+  aiEndpoint: string;
+  aiModel: string;
 }
 
 export interface Progress {

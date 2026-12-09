@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { mixedContentProblem, testConnection } from '../lib/ai';
 import { useStore } from '../lib/store';
 import { exportFilename, exportJson, parseImport } from '../lib/storage';
 import { resetProgress } from '../lib/defaults';
@@ -73,6 +74,8 @@ export function Settings() {
           Guided: lessons open once the skills they build on are at least “Practicing”, like a real school. Free: everything is open.
         </p>
       </section>
+
+      <AiSettings />
 
       <section className="card">
         <h2>Theme</h2>
@@ -150,5 +153,72 @@ export function Settings() {
 
       <p className="muted small center">Yes, Chef! v{__APP_VERSION__} · works offline</p>
     </div>
+  );
+}
+
+function AiSettings() {
+  const { progress, update } = useStore();
+  const s = progress.settings;
+  const [endpoint, setEndpoint] = useState(s.aiEndpoint);
+  const [model, setModel] = useState(s.aiModel);
+  const [test, setTest] = useState<{ ok: boolean; message: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const set = (patch: Partial<S>) => update((p) => withSettings(p, patch));
+  const warn = mixedContentProblem(endpoint);
+  const origin = location.origin;
+
+  async function runTest() {
+    setBusy(true);
+    set({ aiEndpoint: endpoint.trim(), aiModel: model.trim() });
+    setTest(await testConnection({ endpoint, model }));
+    setBusy(false);
+  }
+
+  return (
+    <section className="card ai-settings">
+      <h2>Capstone AI (DeepSeek R1 via Ollama)</h2>
+      <label className="row small">
+        <input type="checkbox" checked={s.aiEnabled} onChange={(e) => set({ aiEnabled: e.target.checked })} /> Offer “Generate with DeepSeek R1” in the capstone
+        builder (the instant rule-based menu is always available)
+      </label>
+      <label className="field">
+        <span className="small">Ollama address</span>
+        <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} onBlur={() => set({ aiEndpoint: endpoint.trim() })} autoCapitalize="off" spellCheck={false} placeholder="https://moore-ai.your-tailnet.ts.net" />
+      </label>
+      <label className="field">
+        <span className="small">Model</span>
+        <input value={model} onChange={(e) => setModel(e.target.value)} onBlur={() => set({ aiModel: model.trim() })} autoCapitalize="off" spellCheck={false} />
+      </label>
+      {warn && <p className="small error">{warn}</p>}
+      <button className="btn" onClick={runTest} disabled={busy}>
+        {busy ? 'Testing…' : 'Test connection'}
+      </button>
+      {test && <p className={`small ${test.ok ? 'ok' : 'error'}`}>{test.ok ? '✓ ' : '✗ '}{test.message}</p>}
+      <details className="small howto">
+        <summary>How to connect (one-time, on the computer running Ollama)</summary>
+        <p>
+          This app is served over https, so it can only reach Ollama at an https address (or at http://localhost in Chrome, on the same Mac that runs Ollama).
+          With Tailscale you get a proper https address that works on the Mac and the iPhone:
+        </p>
+        <ol>
+          <li>
+            Let Ollama accept requests from this app. On a Mac:{' '}
+            <code>launchctl setenv OLLAMA_ORIGINS "{origin}"</code>, then quit and reopen Ollama. (Ollama installed as a Linux service:{' '}
+            <code>sudo systemctl edit ollama</code> and add <code>Environment="OLLAMA_ORIGINS={origin}"</code>, then <code>sudo systemctl restart ollama</code>.)
+          </li>
+          <li>
+            Give it an https address on your tailnet: <code>tailscale serve --bg 11434</code>. It prints an address like{' '}
+            <code>https://moore-ai.your-tailnet.ts.net</code>. Enable HTTPS certificates in the Tailscale admin console if it asks.
+          </li>
+          <li>Paste that https address above and tap Test connection. On the iPhone, keep the Tailscale app connected.</li>
+          <li>
+            Still a 403 with OLLAMA_ORIGINS set? Ollama only answers its own hostname when it listens on localhost. Also set <code>OLLAMA_HOST=0.0.0.0</code> the same way and restart it.
+          </li>
+          <li>
+            Make sure the model is installed: <code>ollama pull {model || 'deepseek-r1:32b'}</code>.
+          </li>
+        </ol>
+      </details>
+    </section>
   );
 }

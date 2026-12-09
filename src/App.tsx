@@ -7,7 +7,9 @@ import { LessonView } from './screens/LessonView';
 import { RecipeView } from './screens/RecipeView';
 import { Settings } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
-import { Placeholder } from './screens/Placeholder';
+import { CapstoneHome } from './screens/Capstone';
+import { CapstoneMenu } from './screens/CapstoneMenu';
+import { Service } from './screens/Service';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { SyncSetup } from './screens/SyncSetup';
 import { SkillMap, SkillView } from './screens/SkillMap';
@@ -26,7 +28,7 @@ const NAV: [string, string, string][] = [
 export function App() {
   const { progress } = useStore();
   const route = useRoute();
-  const [section, arg] = route;
+  const [section, arg, sub] = route;
   const { theme } = progress.settings;
 
   useEffect(() => {
@@ -79,8 +81,11 @@ export function App() {
     case 'search':
       screen = <Search />;
       break;
+    case 'capstone':
+      screen = !arg ? <CapstoneHome /> : sub === 'service' ? <Service key={arg} id={arg} /> : <CapstoneMenu key={arg} id={arg} />;
+      break;
     default:
-      screen = <Placeholder which={section} />;
+      screen = <Home />;
   }
 
   const active = section === 'module' || section === 'lesson' ? 'course' : section === 'recipe' ? 'recipes' : section === 'skill' ? 'skills' : section === 'sync' ? 'settings' : section ?? '';

@@ -1,4 +1,4 @@
-import type { LessonProgress, Mastery, Progress, SkillProgress } from '../types';
+import type { Capstone, LessonProgress, Mastery, Progress, SkillProgress } from '../types';
 
 // Merging two copies of progress (this device + the synced copy). Rules, in plain terms:
 //  - A newer "Reset everything" replaces older data entirely.
@@ -31,6 +31,16 @@ function mergeRecord<T>(a: Record<string, T>, b: Record<string, T>, pick: (x: T,
   return out;
 }
 
+/** Capstones: newest edit wins per menu (deletes are kept as tombstones so they stay deleted). */
+function mergeCapstones(a: Capstone[], b: Capstone[]): Capstone[] {
+  const by = new Map<string, Capstone>();
+  for (const c of [...b, ...a]) {
+    const cur = by.get(c.id);
+    if (!cur || (c.updatedAt ?? c.createdAt) > (cur.updatedAt ?? cur.createdAt)) by.set(c.id, c);
+  }
+  return [...by.values()].sort((x, y) => (x.createdAt < y.createdAt ? 1 : -1));
+}
+
 /** `remote` is the synced copy; on an exact tie it wins (the first device to connect sets the baseline). */
 export function mergeProgress(local: Progress, remote: Progress): Progress {
   const el = local.epoch ?? '';
@@ -42,7 +52,6 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
     return (local.settingsUpdatedAt ?? '') > (remote.settingsUpdatedAt ?? '') ? local : remote;
   })();
   const activeFrom = (local.lastActive ?? '') > (remote.lastActive ?? '') ? local : remote;
-  const capstoneIds = new Set(remote.capstones.map((c) => c.id));
 
   return {
     schemaVersion: 1,
@@ -52,7 +61,7 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
     activeDays: [...new Set([...local.activeDays, ...remote.activeDays])].sort().slice(-400),
     lastActive: activeFrom.lastActive,
     lastLessonId: activeFrom.lastLessonId,
-    capstones: [...remote.capstones, ...local.capstones.filter((c) => !capstoneIds.has(c.id))],
+    capstones: mergeCapstones(local.capstones, remote.capstones),
     settings: settingsFrom.settings,
     settingsUpdatedAt: settingsFrom.settingsUpdatedAt
   };

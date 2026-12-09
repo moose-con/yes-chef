@@ -99,7 +99,7 @@ export const M4: Record<string, LessonContent> = {
     },
     checklist: ['Court-bouillon made and seasoned', 'Thermometer clipped on', 'Held 71–82 °C', 'Pulled at the target core temperature', 'No albumin beads', 'Compared 50 °C vs 60 °C', 'Made a sauce from the cuisson'],
     relatedLessonIds: ['4.1', '4.3', '6.1', '10.3', '4.5'],
-    recipeIds: ['r-poached-salmon']
+    recipeIds: ['r-poached-salmon', 'r-poached-pears']
   },
 
   '4.3': {
@@ -258,6 +258,31 @@ export const M4: Record<string, LessonContent> = {
 };
 
 export const M4_RECIPES: Recipe[] = [
+  {
+    id: 'r-poached-pears',
+    name: 'Pears poached in red wine',
+    cuisine: 'French',
+    techniques: ['poach', 'make-ahead'],
+    season: ['autumn', 'winter'],
+    difficulty: 'easy',
+    timeMinutes: 60,
+    yield: '4 servings',
+    vegetable: ['pear'],
+    ingredients: [
+      'Firm-ripe pears (Bosc or Conference), 4, peeled with stems on, a thin slice cut off the base so they stand',
+      'Red wine (a fruity one), 750 ml',
+      'Sugar, 150 g; strip of orange zest; 1 cinnamon stick; 2 star anise; 4 black peppercorns',
+      'Crème fraîche or vanilla mascarpone, to serve'
+    ],
+    steps: [
+      'Bring the wine, sugar, zest and spices to a simmer in a pot just big enough for the pears, stirring until the sugar dissolves.',
+      'Lower the pears in, lying on their sides, and cover with a cartouche (a parchment circle). Hold at a poach (about 80 °C, the surface just trembling), turning them every 10 min.',
+      'Poach 20–35 min, until a paring knife slides into the thickest part with no resistance. Cue: they look translucent and evenly ruby.',
+      'Cool them in the liquid, then refrigerate overnight. The color deepens and the flavor goes all the way through.',
+      'To serve, lift out the pears and reduce 300 ml of the liquid by half, to a syrup that coats a spoon. Stand each pear in a shallow bowl with syrup and a spoon of crème fraîche.'
+    ],
+    provesSkillIds: ['poach']
+  },
   {
     id: 'r-haricots-verts',
     name: 'Blanched haricots verts with brown butter and almonds',

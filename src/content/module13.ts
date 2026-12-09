@@ -86,7 +86,7 @@ export const M13: Record<string, LessonContent> = {
         ]
       },
       {
-        heading: 'Until the builder ships (Phase 4)',
+        heading: 'By hand (no builder needed)',
         steps: [
           'Do the same thing by hand with the recipe library: filter by season and cuisine, pick a main, then an appetizer and dessert that contrast with it, using the 13.1 rules.',
           'Write the mise en place list and the timeline (11.3).',
@@ -190,6 +190,6 @@ export const M13_RECIPES: Recipe[] = [
       'Brush with the warm apricot glaze for shine.',
       'Make-ahead: bake in the afternoon and rewarm 5 min at 180 °C before service. Serve with crème fraîche.'
     ],
-    provesSkillIds: ['lamination', 'capstone-menu']
+    provesSkillIds: ['lamination']
   }
 ];

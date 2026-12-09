@@ -177,6 +177,15 @@ export function LessonView({ id }: { id: string }) {
         </div>
       )}
 
+      {(id === '13.2' || id === '13.3') && (
+        <div className="card start-card">
+          <p>{id === '13.2' ? 'The capstone builder turns a theme or your ingredients into a full menu with a service plan.' : 'Service mode walks you through the dinner as a timed checklist.'}</p>
+          <a className="btn primary" href={href('capstone')}>
+            Open the capstone builder
+          </a>
+        </div>
+      )}
+
       <Section id="why" title="Why it matters">
         <p className="lead">{lesson.why}</p>
       </Section>

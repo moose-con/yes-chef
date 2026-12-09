@@ -213,11 +213,62 @@ export const M8: Record<string, LessonContent> = {
     },
     checklist: ['Pâte sucrée mixed minimally', 'Chilled and lined without stretching', 'Blind-baked to golden', 'Sealed with egg', 'Tempered and strained custard', 'Baked at 140 °C to a wobble', 'Cooled 2 h', 'Crème anglaise to 82 °C'],
     relatedLessonIds: ['8.1', '8.2', '2.3', '6.5'],
-    recipeIds: ['r-custard-tart']
+    recipeIds: ['r-custard-tart', 'r-creme-brulee', 'r-pots-de-creme']
   }
 };
 
 export const M8_RECIPES: Recipe[] = [
+  {
+    id: 'r-creme-brulee',
+    name: 'Vanilla crème brûlée',
+    cuisine: 'French',
+    techniques: ['custard', 'bake', 'make-ahead'],
+    season: ['autumn', 'winter', 'spring', 'summer'],
+    difficulty: 'medium',
+    timeMinutes: 75,
+    yield: '6 ramekins',
+    protein: 'egg',
+    ingredients: [
+      'Heavy cream, 500 ml; 1 vanilla pod, split',
+      'Egg yolks, 6; caster sugar, 70 g; a pinch of salt',
+      'Demerara or caster sugar, about 6 tsp, for the tops',
+      'Six 120 ml ramekins; a roasting pan; a kettle of hot water'
+    ],
+    steps: [
+      'Heat the oven to 140 °C / 285 °F. Warm the cream with the vanilla until steaming, then steep 10 min.',
+      'Whisk the yolks, sugar and salt. Pour in the warm cream slowly, whisking (tempering). Strain and skim the foam.',
+      'Divide among the ramekins in the roasting pan. Pour hot water into the pan halfway up the ramekins.',
+      'Bake 30–40 min. Cue: the edges are set and the center wobbles like jelly when nudged (about 80 °C inside).',
+      'Cool, then chill at least 4 h or overnight.',
+      'To serve, blot any moisture from the tops and sprinkle a thin, even layer of sugar. Caramelize with a blowtorch (or under a very hot broiler, watching closely) until deep amber and glassy. Rest 2 min so it sets hard.'
+    ],
+    provesSkillIds: ['custard']
+  },
+  {
+    id: 'r-pots-de-creme',
+    name: 'Chocolate pots de crème',
+    cuisine: 'French',
+    techniques: ['custard', 'make-ahead'],
+    season: ['autumn', 'winter', 'spring'],
+    difficulty: 'easy',
+    timeMinutes: 40,
+    yield: '6 small pots',
+    protein: 'egg',
+    ingredients: [
+      'Dark chocolate (60–70%), finely chopped, 150 g',
+      'Whole milk, 250 ml; heavy cream, 250 ml',
+      'Egg yolks, 5; sugar, 50 g; a pinch of flaky salt',
+      'Lightly whipped cream and cocoa nibs, to serve'
+    ],
+    steps: [
+      'Heat the milk and cream until steaming. Whisk the yolks and sugar, temper them with the hot dairy, and return to the pan.',
+      'Stir over low heat to 82 °C, until the custard coats a spoon (nappé, a crème anglaise, 8.4).',
+      'Pour it straight over the chocolate and leave 1 min, then stir from the center out until smooth and glossy. Strain.',
+      'Pour into small pots or glasses, cover and chill at least 4 h, until set and spoonable.',
+      'Serve cold with a spoon of whipped cream, a few cocoa nibs and a pinch of flaky salt.'
+    ],
+    provesSkillIds: ['custard']
+  },
   {
     id: 'r-cookie-experiment',
     name: 'Chocolate chip cookies by weight: the one-dough experiment',

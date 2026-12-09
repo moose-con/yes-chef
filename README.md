@@ -2,7 +2,7 @@
 
 A culinary-school Progressive Web App: a guided path from mise en place to a multi-course graduation dinner. It runs in a browser on the Mac and installs to the iPhone home screen. It works fully offline, with no accounts and no backend, and progress is stored on the device.
 
-**Status: Phase 3 complete.** All 61 lessons and 57 demonstration recipes, plus the chef's passport (skill map), a filterable recipe library, search across everything, guided or free unlocking, and sync between Mac and iPhone.
+**Status: Phase 4 complete.** All 61 lessons and 60 demonstration recipes, the chef's passport, recipe library, search, the capstone builder (DeepSeek R1 via Ollama, with an instant rule-based fallback) and the timed service simulation, plus sync between Mac and iPhone.
 
 ## Run it
 
@@ -40,3 +40,16 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which checks, builds a
 
 - Bull & Bear (Pit Book) and Di's pie-business recipes are only referenced, never imported.
 - Every lesson follows the §4 template and the §11 quality bar.
+
+## Capstone AI (DeepSeek R1 via Ollama)
+
+The capstone builder can ask a local Ollama model (default `deepseek-r1:32b`) to choose the menu and write the "why this course" notes. The app itself builds the timeline, mise en place and checks, and it repairs any dish the model picks that breaks your constraints. The instant rule-based menu works everywhere, offline included.
+
+Because the app is served over HTTPS, Ollama has to be reachable over HTTPS too, or at `http://localhost` from Chrome on the same Mac. One-time setup on the computer running Ollama:
+
+```bash
+launchctl setenv OLLAMA_ORIGINS "https://moose-con.github.io"   # then quit and reopen Ollama
+tailscale serve --bg 11434                                       # prints https://<machine>.<tailnet>.ts.net
+```
+
+Then put that https address in **Settings → Capstone AI** and tap **Test connection**. If it returns 403 behind `tailscale serve`, also set `OLLAMA_HOST=0.0.0.0` the same way and restart Ollama.
