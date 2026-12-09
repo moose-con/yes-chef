@@ -2,7 +2,7 @@
 
 A culinary-school Progressive Web App: a guided path from mise en place to a multi-course graduation dinner. It runs in a browser on the Mac and installs to the iPhone home screen. It works fully offline, with no accounts and no backend, and progress is stored on the device.
 
-**Status: Phase 1 (skeleton) + device sync.** This phase includes the data model, the full 13-module course outline, Module 1 fully written (lessons 1.1–1.7), navigation, guided unlocking, onboarding, and local progress with JSON export/import.
+**Status: Phase 2 complete.** All 13 modules (61 lessons) are written to the full lesson template, with 48 demonstration recipes and sync between Mac and iPhone.
 
 ## Run it
 
