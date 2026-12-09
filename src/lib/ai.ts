@@ -14,6 +14,9 @@ export interface AiConfig {
 
 const base = (e: string) => e.trim().replace(/\/+$/, '');
 
+/** Couldn't connect at all (network, CORS, mixed content): worth trying the next address. */
+export class Unreachable extends Error {}
+
 /** Browsers block an https page from calling plain http, except on localhost. */
 export function mixedContentProblem(endpoint: string): string | null {
   try {
@@ -137,7 +140,7 @@ export async function generateAi(
   onProgress: (p: AiProgress) => void
 ): Promise<{ title: string; courses: DraftCourse[] }> {
   const mc = mixedContentProblem(cfg.endpoint);
-  if (mc) throw new Error(mc);
+  if (mc) throw new Unreachable(mc);
   const { system, user } = prompts(input, equipment);
   onProgress({ phase: 'connecting', thinkingChars: 0, tail: '' });
   let res: Response;
@@ -159,7 +162,8 @@ export async function generateAi(
       })
     });
   } catch (e) {
-    throw new Error(explain(e, cfg.endpoint));
+    if ((e as Error).name === 'AbortError') throw e;
+    throw new Unreachable(explain(e, cfg.endpoint));
   }
   if (res.status === 404) throw new Error(`Model ${cfg.model} isn’t installed on that Ollama. Run: ollama pull ${cfg.model}`);
   if (res.status === 403) throw new Error('Ollama refused this app (403). Add this app’s address to OLLAMA_ORIGINS and restart Ollama.');

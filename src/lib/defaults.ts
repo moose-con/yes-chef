@@ -23,7 +23,8 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
   aiEnabled: true,
   aiEndpoint: 'http://localhost:11434',
-  aiModel: 'deepseek-r1:32b'
+  aiModel: 'deepseek-r1:32b',
+  setupDone: []
 };
 
 export function freshProgress(): Progress {

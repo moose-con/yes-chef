@@ -2,7 +2,7 @@
 
 A culinary-school Progressive Web App: a guided path from mise en place to a multi-course graduation dinner. It runs in a browser on the Mac and installs to the iPhone home screen. It works fully offline, with no accounts and no backend, and progress is stored on the device.
 
-**Status: Phase 4 complete.** All 61 lessons and 60 demonstration recipes, the chef's passport, recipe library, search, the capstone builder (DeepSeek R1 via Ollama, with an instant rule-based fallback) and the timed service simulation, plus sync between Mac and iPhone.
+**Status: v1.0, all five phases complete.** 61 lessons, 60 demonstration recipes, the chef's passport, recipe library, search, the capstone builder (DeepSeek R1 via Ollama with an instant rule-based fallback), the timed service simulation, sync between Mac and iPhone, and an installable offline PWA.
 
 ## Run it
 
@@ -52,4 +52,4 @@ launchctl setenv OLLAMA_ORIGINS "https://moose-con.github.io"   # then quit and 
 tailscale serve --bg 11434                                       # prints https://<machine>.<tailnet>.ts.net
 ```
 
-Then put that https address in **Settings → Capstone AI** and tap **Test connection**. If it returns 403 behind `tailscale serve`, also set `OLLAMA_HOST=0.0.0.0` the same way and restart Ollama.
+Then put that https address in **Settings → Capstone AI** and tap **Test**. Ollama addresses are saved per device and don't sync. A typical setup: the Mac uses `http://localhost:11434` (Chrome) with the ts.net address as backup, and the iPhone uses the ts.net address. The full step-by-step is in the app under **Settings → Home AI machine setup checklist**. If it returns 403 behind `tailscale serve`, also set `OLLAMA_HOST=0.0.0.0` the same way and restart Ollama.

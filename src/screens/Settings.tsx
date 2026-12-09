@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
 import { mixedContentProblem, testConnection } from '../lib/ai';
+import { isIOS, isStandalone, saveDevice, useDevice } from '../lib/device';
 import { useStore } from '../lib/store';
 import { exportFilename, exportJson, parseImport } from '../lib/storage';
 import { resetProgress } from '../lib/defaults';
 import { courseStats, withSettings } from '../lib/progress';
 import { go, href } from '../lib/router';
 import type { Settings as S } from '../types';
+import { SETUP_COUNT } from '../content/setup';
 
 export function Settings() {
   const { progress, update, replace, saveError, sync } = useStore();
@@ -75,7 +77,18 @@ export function Settings() {
         </p>
       </section>
 
+      <a className="card setup-link" href={href('setup')}>
+        <strong>Home AI machine setup checklist</strong>
+        <span className="small muted">
+          {(progress.settings.setupDone ?? []).length} of {SETUP_COUNT} done: Ollama, Tailscale, iPhone install
+        </span>
+      </a>
+
+      <InstallSettings />
+
       <AiSettings />
+
+      <DeviceSettings />
 
       <section className="card">
         <h2>Theme</h2>
@@ -159,66 +172,118 @@ export function Settings() {
 function AiSettings() {
   const { progress, update } = useStore();
   const s = progress.settings;
-  const [endpoint, setEndpoint] = useState(s.aiEndpoint);
+  const device = useDevice();
+  const [primary, setPrimary] = useState(device.aiPrimary);
+  const [backup, setBackup] = useState(device.aiBackup);
   const [model, setModel] = useState(s.aiModel);
-  const [test, setTest] = useState<{ ok: boolean; message: string } | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [tests, setTests] = useState<Record<string, { ok: boolean; message: string } | 'busy'>>({});
   const set = (patch: Partial<S>) => update((p) => withSettings(p, patch));
-  const warn = mixedContentProblem(endpoint);
-  const origin = location.origin;
+  const ios = isIOS();
 
-  async function runTest() {
-    setBusy(true);
-    set({ aiEndpoint: endpoint.trim(), aiModel: model.trim() });
-    setTest(await testConnection({ endpoint, model }));
-    setBusy(false);
+  async function runTest(which: 'primary' | 'backup') {
+    const endpoint = (which === 'primary' ? primary : backup).trim();
+    saveDevice({ aiPrimary: primary.trim(), aiBackup: backup.trim() });
+    set({ aiModel: model.trim() });
+    setTests((t) => ({ ...t, [which]: 'busy' }));
+    const r = endpoint ? await testConnection({ endpoint, model: model.trim() }) : { ok: false, message: 'Enter an address first.' };
+    setTests((t) => ({ ...t, [which]: r }));
   }
+  const result = (which: 'primary' | 'backup') => {
+    const t = tests[which];
+    if (!t) return null;
+    if (t === 'busy') return <p className="small muted">Testing…</p>;
+    return <p className={`small ${t.ok ? 'ok' : 'error'}`}>{t.ok ? '✓ ' : '✗ '}{t.message}</p>;
+  };
+  const field = (which: 'primary' | 'backup', label: string, value: string, setValue: (v: string) => void, placeholder: string) => {
+    const warn = value.trim() ? mixedContentProblem(value) : null;
+    return (
+      <div className="ai-field">
+        <label className="field">
+          <span className="small">{label}</span>
+          <input
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onBlur={() => saveDevice(which === 'primary' ? { aiPrimary: value.trim() } : { aiBackup: value.trim() })}
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            inputMode="url"
+            placeholder={placeholder}
+          />
+        </label>
+        {warn && <p className="small error">{warn}</p>}
+        <button className="btn small" onClick={() => runTest(which)} disabled={tests[which] === 'busy'}>
+          Test
+        </button>
+        {result(which)}
+      </div>
+    );
+  };
 
   return (
     <section className="card ai-settings">
       <h2>Capstone AI (DeepSeek R1 via Ollama)</h2>
       <label className="row small">
         <input type="checkbox" checked={s.aiEnabled} onChange={(e) => set({ aiEnabled: e.target.checked })} /> Offer “Generate with DeepSeek R1” in the capstone
-        builder (the instant rule-based menu is always available)
+        builder (the instant rule-based menu is always there as the fallback)
       </label>
+      <p className="small muted">
+        Addresses are saved <strong>on this {ios ? 'iPhone' : 'computer'} only</strong> (they don't sync), because each device reaches Ollama differently. The app
+        tries the first address, then the backup, then falls back to the instant menu.
+      </p>
+      {field('primary', `Ollama address on this ${ios ? 'iPhone' : 'computer'}`, primary, setPrimary, ios ? 'https://moore-ai.your-tailnet.ts.net' : 'http://localhost:11434')}
+      {field('backup', 'Backup address (optional)', backup, setBackup, ios ? '' : 'https://moore-ai.your-tailnet.ts.net')}
       <label className="field">
-        <span className="small">Ollama address</span>
-        <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} onBlur={() => set({ aiEndpoint: endpoint.trim() })} autoCapitalize="off" spellCheck={false} placeholder="https://moore-ai.your-tailnet.ts.net" />
-      </label>
-      <label className="field">
-        <span className="small">Model</span>
+        <span className="small">Model (same on every device)</span>
         <input value={model} onChange={(e) => setModel(e.target.value)} onBlur={() => set({ aiModel: model.trim() })} autoCapitalize="off" spellCheck={false} />
       </label>
-      {warn && <p className="small error">{warn}</p>}
-      <button className="btn" onClick={runTest} disabled={busy}>
-        {busy ? 'Testing…' : 'Test connection'}
-      </button>
-      {test && <p className={`small ${test.ok ? 'ok' : 'error'}`}>{test.ok ? '✓ ' : '✗ '}{test.message}</p>}
-      <details className="small howto">
-        <summary>How to connect (one-time, on the computer running Ollama)</summary>
-        <p>
-          This app is served over https, so it can only reach Ollama at an https address (or at http://localhost in Chrome, on the same Mac that runs Ollama).
-          With Tailscale you get a proper https address that works on the Mac and the iPhone:
-        </p>
-        <ol>
-          <li>
-            Let Ollama accept requests from this app. On a Mac:{' '}
-            <code>launchctl setenv OLLAMA_ORIGINS "{origin}"</code>, then quit and reopen Ollama. (Ollama installed as a Linux service:{' '}
-            <code>sudo systemctl edit ollama</code> and add <code>Environment="OLLAMA_ORIGINS={origin}"</code>, then <code>sudo systemctl restart ollama</code>.)
-          </li>
-          <li>
-            Give it an https address on your tailnet: <code>tailscale serve --bg 11434</code>. It prints an address like{' '}
-            <code>https://moore-ai.your-tailnet.ts.net</code>. Enable HTTPS certificates in the Tailscale admin console if it asks.
-          </li>
-          <li>Paste that https address above and tap Test connection. On the iPhone, keep the Tailscale app connected.</li>
-          <li>
-            Still a 403 with OLLAMA_ORIGINS set? Ollama only answers its own hostname when it listens on localhost. Also set <code>OLLAMA_HOST=0.0.0.0</code> the same way and restart it.
-          </li>
-          <li>
-            Make sure the model is installed: <code>ollama pull {model || 'deepseek-r1:32b'}</code>.
-          </li>
+      <p className="small muted">
+        {ios
+          ? 'On the iPhone, use the https://…ts.net address from tailscale serve. iOS blocks plain http:// addresses (like http://100.x.x.x:11434) from this app.'
+          : 'On the Mac that runs Ollama, http://localhost:11434 works in Chrome (allow the one-time “access other apps and services on this device” prompt). In Safari, or on another computer, use the https://…ts.net address.'}{' '}
+        Step-by-step: <a href={href('setup')}>the home AI machine checklist</a>.
+      </p>
+    </section>
+  );
+}
+
+function DeviceSettings() {
+  const device = useDevice();
+  return (
+    <section className="card">
+      <h2>Text size on this device</h2>
+      <div className="seg" role="radiogroup" aria-label="Text size">
+        {(['standard', 'large'] as const).map((t) => (
+          <button key={t} role="radio" aria-checked={device.textSize === t} className={device.textSize === t ? 'on' : ''} onClick={() => saveDevice({ textSize: t })}>
+            {t === 'standard' ? 'Standard' : 'Large (read it from the stove)'}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function InstallSettings() {
+  const ios = isIOS();
+  const installed = isStandalone();
+  return (
+    <section className="card">
+      <h2>Install</h2>
+      {installed ? (
+        <p className="small ok">✓ Running as an installed app. It works offline.</p>
+      ) : ios ? (
+        <ol className="small">
+          <li>Open this page in <strong>Safari</strong>.</li>
+          <li>Tap <strong>Share</strong> (the square with an arrow).</li>
+          <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+          <li>Open Yes, Chef! from the new icon. It runs full-screen, and works offline after the first open.</li>
         </ol>
-      </details>
+      ) : (
+        <p className="small">
+          Chrome: click the install icon at the right end of the address bar (or ⋮ → Cast, save and share → Install page as app). Safari: File → Add to Dock. Either way it
+          opens in its own window and works offline.
+        </p>
+      )}
     </section>
   );
 }

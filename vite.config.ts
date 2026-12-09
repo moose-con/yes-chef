@@ -12,8 +12,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.svg'],
       manifest: {
+        id: './',
         name: 'Yes, Chef!',
         short_name: 'Yes, Chef!',
         description: 'A culinary school in your pocket — from mise en place to a graduation dinner.',
@@ -24,8 +24,8 @@ export default defineConfig({
         background_color: '#f6efe2',
         theme_color: '#6e1f2a',
         icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },

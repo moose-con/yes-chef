@@ -9,7 +9,7 @@
   --line: #e4d8c4;
   --accent: #6e1f2a; /* burgundy */
   --accent-ink: #fff8ef;
-  --copper: #a85d2f;
+  --copper: #965024; /* 5:1 on the cream paper */
   --sage: #4f6b4a;
   --sage-bg: #e6eedf;
   --warn-bg: #f7e7d3;
@@ -567,3 +567,26 @@ mark { background: color-mix(in srgb, var(--copper) 30%, transparent); color: in
 .ai-settings code, .howto code { word-break: break-all; }
 .howto { margin-top: 0.75rem; }
 .howto summary { cursor: pointer; font-weight: 600; }
+
+/* ---- Phase 5: text size, setup, install ---- */
+html[data-text='large'] { font-size: 112.5%; }
+html[data-text='large'] body { font-size: 19.5px; }
+.setup-link { display: grid; gap: 0.2rem; border-left: 4px solid var(--copper); }
+.setup-link strong { font-family: var(--serif); }
+.install-hint { border-left: 4px solid var(--accent); }
+.install-hint p { margin: 0.3rem 0; }
+.setup-list { list-style: none; padding: 0; margin: 0; }
+.setup-list > li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.setup-list > li:last-child { border-bottom: 0; }
+.setup-head { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 600; cursor: pointer; }
+.setup-head input { width: 1.35rem; height: 1.35rem; accent-color: var(--accent); flex: none; margin-top: 0.1rem; }
+.setup-list li.done .setup-head span { text-decoration: line-through; text-decoration-color: var(--copper); color: var(--ink-2); }
+.setup-num { color: var(--copper); }
+.setup-list p { margin: 0.4rem 0 0.4rem 2.05rem; }
+.cmd { margin: 0.4rem 0 0.4rem 2.05rem; display: flex; gap: 0.5rem; align-items: flex-start; }
+.cmd pre {
+  flex: 1; min-width: 0; margin: 0; padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--ink); color: var(--paper);
+  font: 0.8rem/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; user-select: all; -webkit-user-select: all;
+}
+.ai-field { margin-bottom: 0.6rem; }
+.ai-field .btn { margin-top: -0.25rem; }

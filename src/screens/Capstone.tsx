@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../lib/store';
 import { go, href } from '../lib/router';
 import { buildCapstone, dishName, generateRules, repairMenu, ROLE_LABEL, type MenuInput } from '../lib/capstone';
-import { generateAi, type AiProgress } from '../lib/ai';
+import { generateAi, Unreachable, type AiProgress } from '../lib/ai';
+import { aiEndpoints, useDevice } from '../lib/device';
 import type { Capstone, CapstoneConstraints, Dietary } from '../types';
 
 const CUISINES = ['French', 'Italian', 'Japanese', 'Mexican', 'Chinese', 'Indian', 'Southern'];
@@ -34,6 +35,9 @@ export const saveCapstone = (cap: Capstone) => (p: import('../types').Progress) 
 export function CapstoneHome() {
   const { progress, update } = useStore();
   const s = progress.settings;
+  const device = useDevice();
+  const endpoints = aiEndpoints(device);
+  const aiOn = s.aiEnabled && endpoints.length > 0;
   const [f, setF] = useState<Form>(() => {
     try {
       return { ...DEFAULT_FORM, ...JSON.parse(sessionStorage.getItem(KEY) ?? '{}') };
@@ -42,7 +46,7 @@ export function CapstoneHome() {
     }
   });
   useEffect(() => sessionStorage.setItem(KEY, JSON.stringify(f)), [f]);
-  const [gen, setGen] = useState<{ started: number; p: AiProgress } | null>(null);
+  const [gen, setGen] = useState<{ started: number; p: AiProgress; endpoint: string } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [, tick] = useState(0);
   const ctrl = useRef<AbortController | null>(null);
@@ -81,11 +85,23 @@ export function CapstoneHome() {
     setErr(null);
     const inp = input();
     ctrl.current = new AbortController();
-    setGen({ started: Date.now(), p: { phase: 'connecting', thinkingChars: 0, tail: '' } });
+    const started = Date.now();
+    setGen({ started, endpoint: endpoints[0], p: { phase: 'connecting', thinkingChars: 0, tail: '' } });
     try {
-      const out = await generateAi(inp, s.equipment, { endpoint: s.aiEndpoint, model: s.aiModel }, ctrl.current.signal, (p) =>
-        setGen((g) => (g ? { ...g, p } : g))
-      );
+      // Try this device's addresses in order; only "couldn't connect" moves on to the next one.
+      let out: Awaited<ReturnType<typeof generateAi>> | null = null;
+      const misses: string[] = [];
+      for (const endpoint of endpoints) {
+        setGen({ started, endpoint, p: { phase: 'connecting', thinkingChars: 0, tail: '' } });
+        try {
+          out = await generateAi(inp, s.equipment, { endpoint, model: s.aiModel }, ctrl.current.signal, (p) => setGen((g) => (g ? { ...g, p } : g)));
+          break;
+        } catch (e) {
+          if (!(e instanceof Unreachable)) throw e;
+          misses.push(e.message);
+        }
+      }
+      if (!out) throw new Error(misses.length > 1 ? `none of this device’s Ollama addresses answered. ${misses[misses.length - 1]}` : misses[0]);
       const fixed = repairMenu(out.courses, inp, progress);
       const title = out.title || generateRules(inp, progress, 1).title;
       const cap = buildCapstone(inp, title, fixed.courses, fixed.warnings, 'ai', s.aiModel);
@@ -214,7 +230,7 @@ export function CapstoneHome() {
               </strong>
               <p className="small muted">
                 {gen.p.phase === 'connecting'
-                  ? `Connecting to ${s.aiEndpoint}… (loading a 32B model can take a minute the first time)`
+                  ? `Connecting to ${gen.endpoint}… (loading a 32B model can take a minute the first time)`
                   : gen.p.phase === 'thinking'
                     ? `Thinking… ${gen.p.thinkingChars.toLocaleString()} characters of reasoning so far`
                     : 'Writing the menu…'}
@@ -238,21 +254,25 @@ export function CapstoneHome() {
           </div>
         ) : (
           <div className="row gen-buttons">
-            {s.aiEnabled && (
+            {aiOn && (
               <button className="btn primary" disabled={!ready} onClick={ai}>
                 ✦ Generate with DeepSeek R1
               </button>
             )}
-            <button className={`btn${s.aiEnabled ? '' : ' primary'}`} disabled={!ready} onClick={() => instant()}>
-              ⚡ Instant menu{s.aiEnabled ? ' (rule-based)' : ''}
+            <button className={`btn${aiOn ? '' : ' primary'}`} disabled={!ready} onClick={() => instant()}>
+              ⚡ Instant menu{aiOn ? ' (rule-based)' : ''}
             </button>
           </div>
         )}
         <p className="small muted">
-          {s.aiEnabled ? (
+          {aiOn ? (
             <>
-              DeepSeek R1 runs on your own computer through Ollama ({s.aiEndpoint}). It's slower but more creative. The instant menu works anywhere, offline included.{' '}
+              DeepSeek R1 runs on your own computer through Ollama ({endpoints.join(', then ')}). It's slower but more creative. The instant menu works anywhere, offline included.{' '}
               <a href={href('settings')}>AI settings</a>
+            </>
+          ) : s.aiEnabled ? (
+            <>
+              No Ollama address is set on this device yet, so you'll get the instant menu. Add one in <a href={href('settings')}>Settings → Capstone AI</a> to use DeepSeek R1.
             </>
           ) : (
             <>

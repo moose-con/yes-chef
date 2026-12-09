@@ -10,6 +10,8 @@ import { Onboarding } from './screens/Onboarding';
 import { CapstoneHome } from './screens/Capstone';
 import { CapstoneMenu } from './screens/CapstoneMenu';
 import { Service } from './screens/Service';
+import { Setup } from './screens/Setup';
+import { useDevice } from './lib/device';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { SyncSetup } from './screens/SyncSetup';
 import { SkillMap, SkillView } from './screens/SkillMap';
@@ -30,6 +32,10 @@ export function App() {
   const route = useRoute();
   const [section, arg, sub] = route;
   const { theme } = progress.settings;
+  const { textSize } = useDevice();
+  useEffect(() => {
+    document.documentElement.setAttribute('data-text', textSize);
+  }, [textSize]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -81,6 +87,9 @@ export function App() {
     case 'search':
       screen = <Search />;
       break;
+    case 'setup':
+      screen = <Setup />;
+      break;
     case 'capstone':
       screen = !arg ? <CapstoneHome /> : sub === 'service' ? <Service key={arg} id={arg} /> : <CapstoneMenu key={arg} id={arg} />;
       break;
@@ -88,7 +97,7 @@ export function App() {
       screen = <Home />;
   }
 
-  const active = section === 'module' || section === 'lesson' ? 'course' : section === 'recipe' ? 'recipes' : section === 'skill' ? 'skills' : section === 'sync' ? 'settings' : section ?? '';
+  const active = section === 'module' || section === 'lesson' ? 'course' : section === 'recipe' ? 'recipes' : section === 'skill' ? 'skills' : section === 'sync' || section === 'setup' ? 'settings' : section ?? '';
 
   return (
     <div className="shell">

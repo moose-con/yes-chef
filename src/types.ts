@@ -184,8 +184,11 @@ export interface Settings {
   theme: Theme;
   /** Capstone AI (§8): local Ollama running DeepSeek R1. */
   aiEnabled: boolean;
+  /** Deprecated (Phase 4): addresses are per-device now (lib/device.ts). Kept for migration. */
   aiEndpoint: string;
   aiModel: string;
+  /** Ticked items of the home AI machine setup checklist. */
+  setupDone: string[];
 }
 
 export interface Progress {

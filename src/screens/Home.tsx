@@ -1,4 +1,6 @@
 import { useStore } from '../lib/store';
+import { isIOS, isStandalone, saveDevice, useDevice } from '../lib/device';
+import { SETUP_COUNT } from '../content/setup';
 import { courseStats, lessonProgress, moduleStats, nextLesson, streak } from '../lib/progress';
 import { href } from '../lib/router';
 import { MODULES, MODULE_BY_ID } from '../content/curriculum';
@@ -7,6 +9,8 @@ import { LevelTag, ProgressRing, minutes } from '../components/ui';
 
 export function Home() {
   const { progress, sync } = useStore();
+  const device = useDevice();
+  const setupDone = (progress.settings.setupDone ?? []).length;
   const stats = courseStats(progress);
   const next = nextLesson(progress);
   const days = streak(progress.activeDays);
@@ -35,6 +39,25 @@ export function Home() {
       ) : !sync.enabled ? (
         <a className="sync-line muted small" href={href('sync')}>Using another device too? Turn on sync →</a>
       ) : null}
+
+      {isIOS() && !isStandalone() && !device.installHintDismissed && (
+        <div className="card install-hint">
+          <strong>Install Yes, Chef! on this iPhone</strong>
+          <p className="small">
+            Tap <strong>Share</strong> (the square with an arrow) → <strong>Add to Home Screen</strong> → <strong>Add</strong>. Then open it from the icon: it runs full-screen and works
+            offline.
+          </p>
+          <button className="btn ghost small" onClick={() => saveDevice({ installHintDismissed: true })}>
+            Got it
+          </button>
+        </div>
+      )}
+      {setupDone < SETUP_COUNT && (
+        <a className="card setup-link" href={href('setup')}>
+          <strong>Finish setup: {setupDone} of {SETUP_COUNT} done</strong>
+          <span className="small muted">Home AI machine (Ollama + Tailscale), Mac and iPhone install, offline check</span>
+        </a>
+      )}
 
       {next ? (
         <a className="card next-card" href={href('lesson', next.id)}>
