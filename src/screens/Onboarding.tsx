@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useStore } from '../lib/store';
 import { EQUIPMENT } from '../content/equipment';
 import { GOAL_OPTIONS } from '../lib/defaults';
-import { courseStats, nextLesson } from '../lib/progress';
-import { go } from '../lib/router';
+import { courseStats, nextLesson, withSettings } from '../lib/progress';
+import { go, href } from '../lib/router';
 import type { Settings, SkillLevel } from '../types';
 
 const LEVELS: { id: SkillLevel; title: string; body: string }[] = [
@@ -121,7 +121,7 @@ export function Onboarding() {
 
   const last = step === steps.length - 1;
   const finish = () => {
-    update((p) => ({ ...p, settings: { ...draft, onboarded: true } }));
+    update((p) => withSettings(p, { ...draft, onboarded: true }));
     go('');
   };
 
@@ -135,6 +135,12 @@ export function Onboarding() {
           <span key={i} className={i <= step ? 'on' : ''} />
         ))}
       </div>
+      {step === 0 && (
+        <a className="card sync-invite" href={href('sync')}>
+          <strong>Already using Yes, Chef! on another device?</strong>
+          <span>Connect sync to bring your progress here and skip setup →</span>
+        </a>
+      )}
       <h1>{steps[step].title}</h1>
       {steps[step].body}
       <div className="pager">

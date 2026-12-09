@@ -1,17 +1,17 @@
 import { useRef, useState } from 'react';
 import { useStore } from '../lib/store';
 import { exportFilename, exportJson, parseImport } from '../lib/storage';
-import { freshProgress } from '../lib/defaults';
-import { courseStats } from '../lib/progress';
+import { resetProgress } from '../lib/defaults';
+import { courseStats, withSettings } from '../lib/progress';
 import { go, href } from '../lib/router';
 import type { Settings as S } from '../types';
 
 export function Settings() {
-  const { progress, update, replace, saveError } = useStore();
+  const { progress, update, replace, saveError, sync } = useStore();
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const s = progress.settings;
-  const set = (patch: Partial<S>) => update((p) => ({ ...p, settings: { ...p.settings, ...patch } }));
+  const set = (patch: Partial<S>) => update((p) => withSettings(p, patch));
 
   async function doExport() {
     const json = exportJson(progress);
@@ -96,9 +96,23 @@ export function Settings() {
       </section>
 
       <section className="card">
-        <h2>Move progress between Mac & iPhone</h2>
+        <h2>Sync between Mac & iPhone</h2>
+        {sync.enabled ? (
+          <p className="small">
+            {sync.status === 'error' ? <span className="error">⚠ {sync.error}</span> : sync.status === 'syncing' ? 'Syncing…' : `✓ On${sync.lastSyncedAt ? `, last synced ${new Date(sync.lastSyncedAt).toLocaleTimeString()}` : ''}.`}
+          </p>
+        ) : (
+          <p className="small">Off. Progress stays on this device only. Turn it on so a box ticked on the iPhone shows up on the Mac, and vice versa.</p>
+        )}
+        <a className="btn primary" href={href('sync')}>
+          {sync.enabled ? 'Sync settings' : 'Set up sync'}
+        </a>
+      </section>
+
+      <section className="card">
+        <h2>Backup file</h2>
         <p className="small">
-          Your progress lives only on this device, with no account and no cloud. To move it, export here and import on the other device. On iPhone, Export opens the share sheet, so you can AirDrop the file to the Mac or save it to Files.
+          Save a copy of all your progress as a file, or restore one. On iPhone, Export opens the share sheet, so you can save it to Files or AirDrop it.
         </p>
         <div className="row">
           <button className="btn primary" onClick={doExport}>
@@ -125,7 +139,7 @@ export function Settings() {
           className="btn"
           onClick={() => {
             if (confirm('Erase all progress on this device? Export first if you want a backup.')) {
-              replace(freshProgress());
+              replace(resetProgress());
               go('onboarding');
             }
           }}
@@ -134,7 +148,7 @@ export function Settings() {
         </button>
       </section>
 
-      <p className="muted small center">Yes, Chef! v{__APP_VERSION__} · works offline · nothing leaves this device</p>
+      <p className="muted small center">Yes, Chef! v{__APP_VERSION__} · works offline</p>
     </div>
   );
 }

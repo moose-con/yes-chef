@@ -33,3 +33,8 @@ export function freshProgress(): Progress {
     settings: { ...DEFAULT_SETTINGS }
   };
 }
+
+/** Reset: fresh data with a new epoch, so the reset wins over older data on other devices. */
+export function resetProgress(): Progress {
+  return { ...freshProgress(), epoch: new Date().toISOString() };
+}

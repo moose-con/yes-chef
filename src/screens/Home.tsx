@@ -6,7 +6,7 @@ import { SKILLS } from '../content/skills';
 import { LevelTag, ProgressRing, minutes } from '../components/ui';
 
 export function Home() {
-  const { progress } = useStore();
+  const { progress, sync } = useStore();
   const stats = courseStats(progress);
   const next = nextLesson(progress);
   const days = streak(progress.activeDays);
@@ -29,6 +29,12 @@ export function Home() {
         </div>
         <ProgressRing pct={stats.pct} label={`${Math.round(stats.pct * 100)}%`} sub={`${stats.done}/${stats.total} lessons`} />
       </header>
+
+      {sync.status === 'error' && navigator.onLine ? (
+        <a className="notice sync-line" href={href('sync')}>⚠ {sync.error}</a>
+      ) : !sync.enabled ? (
+        <a className="sync-line muted small" href={href('sync')}>Using another device too? Turn on sync →</a>
+      ) : null}
 
       {next ? (
         <a className="card next-card" href={href('lesson', next.id)}>

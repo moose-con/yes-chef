@@ -1,5 +1,5 @@
 import { LESSONS, LESSON_BY_ID, LESSON_ORDER, MODULE_BY_ID } from '../content/curriculum';
-import type { Lesson, LessonProgress, Mastery, Progress } from '../types';
+import type { Lesson, LessonProgress, Mastery, Progress, Settings } from '../types';
 
 // ---- Dates & streak ----
 
@@ -124,7 +124,11 @@ function setSkills(p: Progress, skillIds: string[], to: Mastery): Progress {
 }
 
 function putLesson(p: Progress, id: string, lp: LessonProgress): Progress {
-  return { ...p, perLesson: { ...p.perLesson, [id]: lp } };
+  return { ...p, perLesson: { ...p.perLesson, [id]: { ...lp, updatedAt: new Date().toISOString() } } };
+}
+
+export function withSettings(p: Progress, patch: Partial<Settings>): Progress {
+  return { ...p, settings: { ...p.settings, ...patch }, settingsUpdatedAt: new Date().toISOString() };
 }
 
 /** Starting a lesson (or ticking any checklist box) puts its skills into "practicing". */

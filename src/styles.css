@@ -381,3 +381,16 @@ a.card:active { transform: scale(0.99); }
 @media (min-width: 900px) { .toast { bottom: 1.5rem; } }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---- Sync ---- */
+.sync-invite { border: 2px dashed var(--copper); margin-bottom: 1.5rem; }
+.sync-invite strong { display: block; font-family: var(--serif); }
+.sync-invite span { font-size: 0.9rem; color: var(--accent); }
+.sync-line { display: block; margin-bottom: 1rem; text-decoration: none; }
+a.sync-line.muted { color: var(--ink-2); }
+.field { display: grid; gap: 0.3rem; margin-bottom: 0.8rem; }
+.field input { font: inherit; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 100%; }
+details { margin-bottom: 0.8rem; }
+summary { cursor: pointer; color: var(--ink-2); margin-bottom: 0.5rem; }
+code { font-size: 0.9em; background: var(--paper); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.btn:disabled { opacity: 0.6; cursor: default; }

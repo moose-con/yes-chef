@@ -16,7 +16,9 @@ export function normalize(raw: unknown): Progress {
     lastActive: p.lastActive,
     lastLessonId: p.lastLessonId,
     capstones: Array.isArray(p.capstones) ? p.capstones : [],
-    settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) }
+    settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) },
+    settingsUpdatedAt: p.settingsUpdatedAt,
+    epoch: p.epoch
   };
 }
 

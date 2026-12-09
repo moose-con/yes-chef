@@ -9,6 +9,7 @@ import { Settings } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
 import { Placeholder } from './screens/Placeholder';
 import { UpdatePrompt } from './components/UpdatePrompt';
+import { SyncSetup } from './screens/SyncSetup';
 
 const NAV: [string, string, string][] = [
   ['', 'Home', '⌂'],
@@ -33,7 +34,7 @@ export function App() {
   if (!progress.settings.onboarded || section === 'onboarding') {
     return (
       <main className="shell solo">
-        <Onboarding />
+        {section === 'sync' ? <SyncSetup /> : <Onboarding />}
         <UpdatePrompt />
       </main>
     );
@@ -59,11 +60,14 @@ export function App() {
     case 'settings':
       screen = <Settings />;
       break;
+    case 'sync':
+      screen = <SyncSetup />;
+      break;
     default:
       screen = <Placeholder which={section} />;
   }
 
-  const active = section === 'module' || section === 'lesson' ? 'course' : section === 'recipe' ? 'recipes' : section ?? '';
+  const active = section === 'module' || section === 'lesson' ? 'course' : section === 'recipe' ? 'recipes' : section === 'sync' ? 'settings' : section ?? '';
 
   return (
     <div className="shell">

@@ -93,6 +93,8 @@ export interface LessonProgress {
   notes: string;
   startedAt?: string;
   completedAt?: string;
+  /** Last change on any device — used to merge when syncing. */
+  updatedAt?: string;
 }
 
 export interface SkillProgress {
@@ -127,4 +129,8 @@ export interface Progress {
   lastLessonId?: string;
   capstones: Capstone[];
   settings: Settings;
+  /** When settings were last changed (sync merge: newest wins). */
+  settingsUpdatedAt?: string;
+  /** Set by "Reset everything": when devices sync, the newer epoch replaces the older data. */
+  epoch?: string;
 }
