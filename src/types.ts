@@ -48,6 +48,13 @@ export interface Lesson {
   demo?: string;
 }
 
+/** The written part of a lesson. Metadata (skills, prerequisites, time) stays in the course outline. */
+export type LessonContent = Pick<
+  Lesson,
+  'why' | 'concept' | 'technique' | 'proTips' | 'commonMistakes' | 'drill' | 'skillCheck' | 'checklist' | 'relatedLessonIds' | 'recipeIds'
+> &
+  Partial<Pick<Lesson, 'objective' | 'demo'>>;
+
 export interface TechniqueBlock {
   heading?: string;
   steps: string[];

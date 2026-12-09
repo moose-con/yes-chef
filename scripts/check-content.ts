@@ -30,6 +30,10 @@ for (const id of LESSON_ORDER) {
 }
 for (const s of SKILLS) if (!LESSONS.some((l) => l.skillIds.includes(s.id))) err(`skill ${s.id} is taught by no lesson`);
 for (const r of RECIPES) for (const s of r.provesSkillIds) if (!SKILL_BY_ID[s]) err(`recipe ${r.id}: unknown skill ${s}`);
+for (const r of RECIPES) if (!LESSONS.some((l) => l.recipeIds.includes(r.id))) err(`recipe ${r.id} is not linked from any lesson`);
+const ids = RECIPES.map((r) => r.id);
+for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) err(`duplicate recipe id ${id}`);
+for (const r of RECIPES) if (r.ingredients.length < 2 || r.steps.length < 3) err(`recipe ${r.id} is too thin`);
 
 const authored = LESSONS.filter((l) => l.authored).length;
 if (errors.length) {

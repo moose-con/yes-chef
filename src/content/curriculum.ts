@@ -1,5 +1,6 @@
 import type { Lesson, Level, Module } from '../types';
 import { MODULE_1_LESSONS } from './module1';
+import { AUTHORED } from './authored';
 
 /**
  * Outline for lessons not yet authored (Phase 2 fills these in to the §11 standard).
@@ -216,7 +217,11 @@ export const MODULES: Module[] = [
     summary: 'Plan, generate and cook your graduation dinner.', lessonIds: [] }
 ];
 
-export const LESSONS: Lesson[] = [...MODULE_1_LESSONS, ...OUTLINES];
+// Phase 2: written lessons are laid over their outline (metadata stays single-source above).
+export const LESSONS: Lesson[] = [
+  ...MODULE_1_LESSONS,
+  ...OUTLINES.map((o) => (AUTHORED[o.id] ? { ...o, ...AUTHORED[o.id], authored: true } : o))
+];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
 export const MODULE_BY_ID: Record<string, Module> = Object.fromEntries(MODULES.map((m) => [m.id, m]));
 

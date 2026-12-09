@@ -1,9 +1,10 @@
 import type { Recipe } from '../types';
+import { AUTHORED_RECIPES } from './authored';
 
 // Demonstration recipes (§7). Phase 1 ships Module 1's; the library grows with each module.
 // Never import Bull & Bear (Pit Book) or Di's pie-business recipes here.
 
-export const RECIPES: Recipe[] = [
+const MODULE_1_RECIPES: Recipe[] = [
   {
     id: 'r-mise-chicken-pan-sauce',
     name: 'Chicken breast with mushroom–shallot pan sauce (mise en place drill)',
@@ -145,5 +146,7 @@ export const RECIPES: Recipe[] = [
     provesSkillIds: ['dice', 'knife-care']
   }
 ];
+
+export const RECIPES: Recipe[] = [...MODULE_1_RECIPES, ...AUTHORED_RECIPES];
 
 export const RECIPE_BY_ID: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
