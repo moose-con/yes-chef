@@ -70,8 +70,16 @@ const fileUrl = (c: SyncConfig) => `/repos/${encodeURIComponent(c.owner)}/${enco
 /** Checks the token can read and write the repo. Used when connecting. */
 export async function testConnection(cfg: SyncConfig): Promise<void> {
   const res = await gh(cfg, `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`);
-  if (res.status === 404 || res.status === 403)
-    throw new SyncError(`Can’t see ${cfg.owner}/${cfg.repo}. Check the token has access to that repository.`, true);
+  if (res.status === 404 || res.status === 403) {
+    // Say whose token it is — the usual cause is a token that wasn't given this repository.
+    const who = await gh(cfg, '/user').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    throw new SyncError(
+      `GitHub says this token${who?.login ? ` (for ${who.login})` : ''} can’t see ${cfg.owner}/${cfg.repo} (error ${res.status}). ` +
+        `Fix: on GitHub open Settings → Developer settings → Fine-grained tokens → Yes Chef sync → Edit. Under Repository access choose “Only select repositories” and add ${cfg.repo}, ` +
+        `and under Repository permissions set Contents to “Read and write”. Save (the token stays the same), then tap Connect again.`,
+      true
+    );
+  }
   if (!res.ok) throw new SyncError(`GitHub error ${res.status}.`);
   const repo = await res.json();
   if (repo.permissions && !repo.permissions.push)
