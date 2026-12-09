@@ -70,7 +70,7 @@ const OUTLINES: Lesson[] = [
     'After this you can roast vegetables that are deeply browned outside and tender inside.', 'Roasted root vegetables'),
   outline('3.4', 'Grilling & high heat', 'Core', 60, ['grill'], ['roast'],
     'After this you can set up two-zone heat, manage flare-ups and account for carryover cooking.', 'A grilled steak'),
-  outline('3.5', 'Smoke & low-and-slow', 'Core', 240, ['smoke-intro'], ['grill'],
+  outline('3.5', 'Smoke & low-and-slow (Bull & Bear bridge)', 'Core', 240, ['smoke-intro'], ['grill'],
     'After this you can explain smoke, bark and pit management and run a small cook on the Traeger.', 'A small smoked item',
     { referenceNote: BULL_AND_BEAR, requiresEquipment: ['traeger'] }),
 
@@ -83,35 +83,35 @@ const OUTLINES: Lesson[] = [
     'After this you can turn tough, collagen-rich cuts into a glossy, fork-tender braise.', 'Braised short rib'),
   outline('4.4', 'Stewing', 'Core', 150, ['stew'], ['braise'],
     'After this you can build a one-pot stew with layered flavor and evenly cooked pieces.', 'A bistro stew'),
-  outline('4.5', 'Sous-vide', 'Core', 90, ['sous-vide'], ['poach'],
+  outline('4.5', 'Sous-vide (modern technique)', 'Core', 90, ['sous-vide'], ['poach'],
     'After this you can cook to an exact core temperature with a water bath and finish with a sear.', 'Sous-vide egg or breast',
     { optional: true, requiresEquipment: ['sous-vide'] }),
 
   // Module 5 — Pan Cooking
   outline('5.1', 'The sear', 'Core', 30, ['sear'], ['braise'],
     'After this you can put an even, deep-brown crust on a protein without overcooking the inside.'),
-  outline('5.2', 'Sauté & the pan sauce', 'Core', 45, ['saute', 'pan-sauce'], ['sear'],
+  outline('5.2', 'Sauté & the pan sauce (deglazing)', 'Core', 45, ['saute', 'pan-sauce'], ['sear'],
     'After this you can sauté a protein and turn the fond into a glossy pan sauce in under five minutes.', 'Pan sauce on a protein'),
   outline('5.3', 'Flambé (safe)', 'Core', 30, ['flambe'], ['pan-sauce'],
     'After this you can flambé safely — off the flame, measured spirit, lid in reach.'),
-  outline('5.4', 'Stir-frying', 'Core', 45, ['stir-fry'], ['saute'],
+  outline('5.4', 'Stir-frying (multi-cuisine bridge)', 'Core', 45, ['stir-fry'], ['saute'],
     'After this you can stir-fry in the right order of operations at full heat on a home burner.', 'A simple stir-fry'),
 
   // Module 6 — Eggs
-  outline('6.1', 'Boiled & poached eggs', 'Core', 30, ['poach-egg', 'boil-egg'], ['saute'],
+  outline('6.1', 'Boiled eggs', 'Core', 30, ['poach-egg', 'boil-egg'], ['saute'],
     'After this you can hit a soft, jammy or hard yolk by time and temperature, and poach a tight egg.'),
   outline('6.2', 'Fried eggs', 'Core', 20, ['fry-egg'], ['boil-egg'],
     'After this you can fry an egg sunny, over or basted with set whites and the yolk you want.'),
-  outline('6.3', 'The French omelet', 'Core', 30, ['french-omelet'], ['fry-egg'],
+  outline('6.3', 'Omelets', 'Core', 30, ['french-omelet'], ['fry-egg'],
     'After this you can make a pale, smooth, three-egg French omelet rolled with a custardy center.'),
-  outline('6.4', 'Scrambled — the pro way', 'Core', 20, ['scramble'], ['french-omelet'],
+  outline('6.4', 'Scrambled (the pro way)', 'Core', 20, ['scramble'], ['french-omelet'],
     'After this you can make low-and-slow, small-curd, custardy scrambled eggs.'),
   outline('6.5', 'Egg-based emulsions', 'Core', 60, ['emulsion'], ['mother-sauces', 'scramble'],
     'After this you can make and rescue Hollandaise, mayonnaise, aioli and béarnaise.', 'A Hollandaise',
     { requiresEquipment: ['hand-mixer'] }),
 
   // Module 7 — Pasta & Grains
-  outline('7.1', 'Dried vs fresh pasta', 'Core', 20, ['pasta-choice'], ['emulsion'],
+  outline('7.1', 'Dried vs fresh', 'Core', 20, ['pasta-choice'], ['emulsion'],
     'After this you can pick dried or fresh pasta (and the right shape) for any sauce.'),
   outline('7.2', 'Fresh pasta', 'Core', 120, ['fresh-pasta'], ['pasta-choice'],
     'After this you can make, rest, roll and cut egg pasta on the stand-mixer attachment.', 'Tagliatelle',
@@ -148,7 +148,7 @@ const OUTLINES: Lesson[] = [
     'After this you season in layers and taste-adjust like a pro, every time.'),
   outline('10.3', 'Building a sauce from scratch', 'Advanced', 60, ['sauce-from-scratch'], ['seasoning', 'pan-sauce', 'emulsion'],
     'After this you can make a beurre blanc and a compound butter without a recipe.', 'A beurre blanc'),
-  outline('10.4', 'Fermentation & preservation', 'Advanced', 60, ['ferment'], ['flavor-balance'],
+  outline('10.4', 'Fermentation & preservation (multi-cuisine bridge)', 'Advanced', 60, ['ferment'], ['flavor-balance'],
     'After this you can run a safe quick ferment and a quick pickle.', 'A quick ferment'),
 
   // Module 11 — Plating & Service
@@ -158,11 +158,11 @@ const OUTLINES: Lesson[] = [
     'After this you can choose garnishes that add flavor or texture, not just color.'),
   outline('11.3', 'Service & timing', 'Advanced', 60, ['service-timing'], ['plating'],
     'After this you can run a timeline so multiple courses hit the pass on time.'),
-  outline('11.4', 'Pairing basics', 'Advanced', 30, ['pairing'], ['plating'],
+  outline('11.4', 'Pairing basics (optional)', 'Advanced', 30, ['pairing'], ['plating'],
     'After this you can pair a drink to a dish using weight, acid and intensity.', undefined, { optional: true }),
 
   // Module 12 — The World Road
-  outline('12.1', 'French — consolidate the spine', 'Advanced', 120, ['cuisine-french'], ['plating'],
+  outline('12.1', 'French (consolidate the spine)', 'Advanced', 120, ['cuisine-french'], ['plating'],
     'After this you can cook a complete bistro plate using the spine techniques.', 'A bistro plate'),
   outline('12.2', 'Italian', 'Advanced', 90, ['cuisine-italian'], ['cuisine-french', 'fresh-pasta'],
     'After this you cook Italian the "less is more" way — few ingredients, perfect technique.', 'A pasta'),
@@ -171,20 +171,20 @@ const OUTLINES: Lesson[] = [
   outline('12.4', 'Mexican', 'Advanced', 120, ['cuisine-mexican'], ['cuisine-french'],
     'After this you can work masa, press tortillas and build cooked and raw salsas.', 'Tortillas or tamales',
     { requiresEquipment: ['tortilla-press'] }),
-  outline('12.5', 'Chinese / wok', 'Advanced', 60, ['cuisine-chinese'], ['cuisine-french', 'stir-fry'],
+  outline('12.5', 'Chinese / Wok', 'Advanced', 60, ['cuisine-chinese'], ['cuisine-french', 'stir-fry'],
     'After this you can velvet a protein, build a wok sauce and get real wok hei at home.', 'A wok dish'),
   outline('12.6', 'Indian', 'Advanced', 90, ['cuisine-indian'], ['cuisine-french'],
     'After this you can bloom whole and ground spices and build a layered curry.', 'A curry'),
-  outline('12.7', 'Southern / BBQ', 'Advanced', 240, ['cuisine-southern'], ['cuisine-french', 'smoke-intro'],
+  outline('12.7', 'Southern / BBQ (Bull & Bear bridge, reference only)', 'Advanced', 240, ['cuisine-southern'], ['cuisine-french', 'smoke-intro'],
     'After this you can tie the classical techniques to the pit.', 'One small smoked item',
     { referenceNote: BULL_AND_BEAR, requiresEquipment: ['traeger'] }),
 
   // Module 13 — Capstone
-  outline('13.1', 'Planning a multi-course menu', 'Advanced', 45, ['menu-planning'], ['service-timing', 'cuisine-french'],
+  outline('13.1', 'How to plan a multi-course menu', 'Advanced', 45, ['menu-planning'], ['service-timing', 'cuisine-french'],
     'After this you can design a menu with pace, contrast and build.'),
   outline('13.2', 'The capstone generator', 'Advanced', 30, ['capstone-menu'], ['menu-planning'],
     'After this you can turn a theme or a pantry into a balanced 3–4 course menu with a service plan.'),
-  outline('13.3', 'Service simulation — graduation', 'Advanced', 240, ['graduation'], ['capstone-menu'],
+  outline('13.3', 'Service simulation', 'Advanced', 240, ['graduation'], ['capstone-menu'],
     'After this you have cooked and served your graduation dinner, start to finish.')
 ];
 

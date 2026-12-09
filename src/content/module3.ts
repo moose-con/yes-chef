@@ -22,7 +22,7 @@ export const M3: Record<string, LessonContent> = {
           'Preheat properly. A pan should be hot enough that a drop of water skitters and evaporates in a second or two. An oven should be fully at temperature, so check it with an oven thermometer.',
           'Use the right fat and amount: a thin film in a pan, or just enough to coat vegetables.',
           'Give the food space, with at least a finger\'s width between pieces. Cook in batches rather than crowd.',
-          'Leave it alone. Food sticks at first and releases once a crust forms. Moving it early tears the surface.'
+          'Leave it alone. Food sticks at first and releases once a crust forms. Moving it early tears the surface. Cue: it lets go of the pan on its own when you nudge it.'
         ]
       },
       {

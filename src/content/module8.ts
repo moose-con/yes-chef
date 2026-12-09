@@ -59,7 +59,7 @@ export const M8: Record<string, LessonContent> = {
     },
     checklist: ['Oven calibrated and offset noted', 'Weighed every ingredient', 'Cookie test: creamed, melted, rested', 'Wrote cause and effect', 'Converted a recipe to baker\'s percentages', 'Tested leaveners for freshness'],
     relatedLessonIds: ['1.3', '8.2', '8.3', '8.4'],
-    recipeIds: [],
+    recipeIds: ['r-cookie-experiment'],
     demo: 'The one-dough cookie experiment.'
   },
 
@@ -218,6 +218,32 @@ export const M8: Record<string, LessonContent> = {
 };
 
 export const M8_RECIPES: Recipe[] = [
+  {
+    id: 'r-cookie-experiment',
+    name: 'Chocolate chip cookies by weight: the one-dough experiment',
+    cuisine: 'American',
+    techniques: ['baking theory', 'creaming'],
+    season: ['autumn', 'winter', 'spring', 'summer'],
+    difficulty: 'easy',
+    timeMinutes: 60,
+    yield: '~24 cookies (three batches of 8)',
+    ingredients: [
+      'Butter, 170 g (split: 115 g soft for batches A and C, 55 g melted for batch B)',
+      'Brown sugar, 150 g; white sugar, 100 g',
+      'Eggs, 2 large; vanilla, 1 tsp',
+      'Plain flour, 280 g; baking soda, 4 g; salt, 4 g',
+      'Chocolate chips or chopped chocolate, 250 g'
+    ],
+    steps: [
+      'Weigh everything. Whisk the flour, soda and salt.',
+      'Batch A (creamed): beat a third of the sugars with soft butter until pale and fluffy, 3 min. Add a third of the egg and vanilla, a third of the flour mix, and a third of the chocolate.',
+      'Batch B (melted): stir a third of the sugars into the melted butter, then the egg, flour and chocolate the same way.',
+      'Batch C: make it like A, then refrigerate it 24 h.',
+      'Bake A and B now (C tomorrow) at 180 °C, 40 g balls, 10–12 min, until the edges are golden and the centers look slightly underdone.',
+      'Compare the spread, chew, color and flavor, and write down which ingredient or process caused each difference (8.1).'
+    ],
+    provesSkillIds: ['baking-theory']
+  },
   {
     id: 'r-rough-puff',
     name: 'Rough puff pastry (and palmiers)',

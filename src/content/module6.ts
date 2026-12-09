@@ -112,7 +112,7 @@ export const M6: Record<string, LessonContent> = {
     },
     checklist: ['Basted', 'Sunny-side up', 'Over easy', 'Crispy olive oil', 'Cracked into a ramekin every time', 'Salted the white only'],
     relatedLessonIds: ['6.1', '6.3', '5.1'],
-    recipeIds: [],
+    recipeIds: ['r-fried-eggs-four-ways'],
     demo: 'Four eggs, four styles: basted, sunny, over easy and crispy.'
   },
 
@@ -177,7 +177,7 @@ export const M6: Record<string, LessonContent> = {
         steps: [
           'Beat 3–4 eggs with a pinch of salt and let them sit 15 min.',
           'Put the eggs and 15 g of butter into a cold nonstick pan or small saucepan. Set it over medium-low heat.',
-          'Stir constantly with a rubber spatula, scraping the bottom and sides in figure-eights.',
+          'Stir constantly with a rubber spatula, scraping the bottom and sides in figure-eights. Cue: no part of the egg sits still on the bottom long enough to brown or set into a sheet.',
           'When the first curds form (2–3 min), lift the pan off the heat for 10–15 s while still stirring, then return it. Repeat. This on-off method keeps the eggs from overcooking.',
           'Cue: soft, glossy, small curds that hold together and still look a little wet. Pull them now.',
           'Off the heat, stir in 1 tbsp of crème fraîche or cold butter. Season with pepper and chives. Serve right away on warm toast.'
@@ -269,6 +269,26 @@ export const M6: Record<string, LessonContent> = {
 };
 
 export const M6_RECIPES: Recipe[] = [
+  {
+    id: 'r-fried-eggs-four-ways',
+    name: 'Fried eggs four ways on toast',
+    cuisine: 'French',
+    techniques: ['fry', 'baste'],
+    season: ['autumn', 'winter', 'spring', 'summer'],
+    difficulty: 'easy',
+    timeMinutes: 20,
+    yield: '4 eggs (2 servings)',
+    protein: 'egg',
+    ingredients: ['Eggs, 4, cracked one at a time into a ramekin', 'Butter, 30 g', 'Olive oil, 3 tbsp', 'Toast, 2 slices; flaky salt; pepper'],
+    steps: [
+      'Basted: 15 g butter foaming over medium-low. Slide in an egg, set the bottom 2 min, then spoon the butter over the thick white until no jelly remains.',
+      'Sunny-side up: same pan and heat. Cover with a lid 30–60 s until the top white turns opaque.',
+      'Over easy: cook until the white is mostly set, flip gently close to the pan, 15–20 s, and flip back.',
+      'Crispy: 3 tbsp olive oil shimmering over medium-high. Slide in an egg and spoon the oil over it 45–60 s, until the edges are lacy and brown.',
+      'Plate side by side on toast. Salt the whites only.'
+    ],
+    provesSkillIds: ['fry-egg']
+  },
   {
     id: 'r-eggs-timing',
     name: 'Eggs by the clock: soft, jammy, hard and poached',

@@ -31,7 +31,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'Stand in your kitchen and find the work triangle: fridge (cold storage), sink (water and dish) and the gas range (heat). Your main prep station is the counter between the fridge and the stove.',
           'Name your stations: Cold prep (main board, next to the fridge). Hot line (the range, with a landing zone beside it for hot pans). Pastry (the stand-mixer corner). The pit (the Traeger, outside, with a tray and tongs staged by the door). Dish (the sink, with a "dirty" side and a "clean" side).',
           'Give each station a "home" for its tools so you can reach them without looking. Put the stand mixer and the pasta attachment in the pastry corner. Hang tongs and a side towel at the stove. Keep salt, oil and pepper within one arm\'s reach of the burner.',
-          'Clear every surface that is not a station. Pros call this "keeping your station clean". Clutter is where accidents and lost minutes come from.'
+          'Clear every surface that is not a station. Pros call this "keeping your station clean". Clutter is where accidents and lost minutes come from.',
+          'Cue: standing at the stove, you can reach salt, oil, tongs, a dry towel and the landing zone without taking a step.'
         ]
       },
       {
@@ -40,7 +41,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'Write a mini ticket: what is on the plate, and what time you plate.',
           'Work backward. Note when each element has to be "fired" (started) so everything lands together.',
           'Say the calls out loud, even alone: "Firing the steak", "Hot behind" to whoever is in the kitchen, and "Heard" when someone asks you for something.',
-          'Plate at the pass. Use a clear spot with warm plates and a clean towel to wipe rims. Check each plate before it goes out.'
+          'Plate at the pass. Use a clear spot with warm plates and a clean towel to wipe rims. Check each plate before it goes out.',
+          'Cue: every element is still steaming when it reaches the plate, and the pans are already soaking, not waiting for you after dinner.'
         ]
       }
     ],
@@ -72,8 +74,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
       'Plated on warm plates within 5 minutes of ticket time'
     ],
     relatedLessonIds: ['1.2', '1.7', '11.3'],
-    recipeIds: [],
-    demo: 'None. This is a concept lesson, practiced on any weeknight dinner.'
+    recipeIds: ['r-first-service'],
+    demo: 'A weeknight dinner run as a service: one ticket, three elements, one plating time.'
   },
 
   {
@@ -101,7 +103,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'Read the recipe twice: once for the story, once for the logistics (what gets prepped, which tools and which pans).',
           'Clear the counter. Put a damp paper towel or thin damp cloth under the cutting board. If the board slides when you push it, it is not ready.',
           'Set out a trash bowl (for peels and scraps), two folded dry side towels, a tasting-spoon cup, a salt cellar, pepper and your cooking fat.',
-          'Pull every ingredient from the fridge and pantry at once ("shopping" the kitchen). Return anything you will not use.'
+          'Pull every ingredient from the fridge and pantry at once ("shopping" the kitchen). Return anything you will not use.',
+          'Cue: the board does not move when you push it, and every ingredient for the dish is in view from where you stand.'
         ]
       },
       {
@@ -111,14 +114,16 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'Then cut the dry, clean items (herbs, onions and aromatics) before the wet or messy ones (tomatoes, raw meat). This keeps the board clean and saves washing it.',
           'Put each prepped item in its own container, labeled if it is not obvious. Measure liquids (wine and stock) into cups now, not at the stove.',
           'Arrange the tray in order of use, from left to right, toward the stove.',
-          'Pre-heat what needs pre-heating: oven, plates, a pot of salted water. Then do a final walk-through: say each step and point to its ingredient.'
+          'Pre-heat what needs pre-heating: oven, plates, a pot of salted water. Then do a final walk-through: say each step and point to its ingredient.',
+          'Cue: the board is empty and the tray is full before the burner clicks on.'
         ]
       },
       {
         heading: 'Cook and close',
         steps: [
           'Carry the tray to the hot line in one trip. Cook without leaving the stove.',
-          'Wipe and reset the station as soon as you plate. Containers go into the sink, the board gets cleared, and the towels get swapped if they are wet.'
+          'Wipe and reset the station as soon as you plate. Containers go into the sink, the board gets cleared, and the towels get swapped if they are wet.',
+          'Cue: the sizzle never stops, because you never walk away, and the station is wiped within 2 minutes of plating.'
         ]
       }
     ],
@@ -161,7 +166,7 @@ export const MODULE_1_LESSONS: Lesson[] = [
     ...base,
     id: '1.3',
     number: '1.3',
-    title: 'Reading & writing a recipe',
+    title: 'Reading & writing a recipe / recipe card',
     estMinutes: 40,
     skillIds: ['recipe-literacy'],
     prereqSkillIds: ['mise-en-place'],
@@ -340,7 +345,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'Hold the steel vertically, with the tip planted on a damp towel on the counter.',
           'Set the blade at your edge angle (about 20° for Western knives). An easy guide: 90° is straight out, halve it to 45°, and halve it again to about 22°.',
           'Draw the blade down and toward you from heel to tip in one light, smooth stroke. Use about the weight of the knife and no force.',
-          'Alternate sides, 5–8 strokes per side. Finish with one light stroke each side.'
+          'Alternate sides, 5–8 strokes per side. Finish with one light stroke each side.',
+          'Cue: each stroke makes a quiet, even "shhk". A grinding or clicking sound means too much pressure or a changing angle.'
         ]
       },
       {
@@ -423,7 +429,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'Lay out every tool you own on the counter.',
           'Check each one against the core ten, and mark what is missing.',
           'Remove anything that is broken, duplicated or unused in the last year. Fewer tools means faster access.',
-          'Give each kept tool a home at the station where it is used (see 1.1).'
+          'Give each kept tool a home at the station where it is used (see 1.1).',
+          'Cue: you can reach every tool you kept from its station without opening more than one drawer.'
         ]
       },
       {
@@ -438,7 +445,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
         heading: 'Learn the bench scraper and the fish spatula',
         steps: [
           'Bench scraper: scoop a board full of cut vegetables into a pan in one sweep. It is faster and safer than the knife edge, and it keeps the edge sharp.',
-          'Fish spatula: slide the thin, flexible, offset blade under a seared fillet or a fried egg in one motion. It is the most versatile turner in the kitchen.'
+          'Fish spatula: slide the thin, flexible, offset blade under a seared fillet or a fried egg in one motion. It is the most versatile turner in the kitchen.',
+          'Cue: the fillet comes up whole with its crust intact, and the board clears in one sweep of the scraper with the knife edge never dragged sideways.'
         ]
       }
     ],
@@ -471,7 +479,7 @@ export const MODULE_1_LESSONS: Lesson[] = [
       'Every tool has a home'
     ],
     relatedLessonIds: ['1.1', '1.5', '2.1'],
-    recipeIds: [],
+    recipeIds: ['r-crispy-skin-salmon'],
     demo: 'Calibrate a thermometer and audit your kit.'
   },
 
@@ -501,7 +509,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'Carry a knife point down, edge back, at your side, and call "Sharp" or "Knife".',
           'Never try to catch a falling knife. Step back and let it fall.',
           'Never leave a knife in the sink or hidden under food or towels. Wash it, dry it and put it away.',
-          'Keep the board stable with a damp towel underneath, every time.'
+          'Keep the board stable with a damp towel underneath, every time.',
+          'Cue: at any moment you can say where every knife in the kitchen is.'
         ]
       },
       {
@@ -512,7 +521,8 @@ export const MODULE_1_LESSONS: Lesson[] = [
           'When a handle comes out of the oven, leave the towel draped on it, or sprinkle a pinch of flour on it, as a "this is hot" flag. This is a pro habit.',
           'Grease fire: turn off the heat, slide a lid or sheet pan over the pan, and leave it covered until it is cold. For a small flare-up, pour on baking soda or salt (never flour). Keep a Class K or B extinguisher near the kitchen, and another by the Traeger.',
           'Burns: run cool (not ice-cold) water over the burn for 20 minutes. Do not use ice or butter. Get medical care for large or blistering burns.',
-          'On a gas range, tie back long hair and roll up loose sleeves.'
+          'On a gas range, tie back long hair and roll up loose sleeves.',
+          'Cue: no handle sticks out past the edge of the range, and the towel on your shoulder is dry to the touch.'
         ]
       },
       {
@@ -556,7 +566,7 @@ export const MODULE_1_LESSONS: Lesson[] = [
       'Danger zone and safe temps memorized'
     ],
     relatedLessonIds: ['1.1', '1.4', '3.5'],
-    recipeIds: [],
+    recipeIds: ['r-batch-chili'],
     demo: 'A one-hour kitchen safety audit.'
   }
 ];

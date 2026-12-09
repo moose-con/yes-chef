@@ -23,8 +23,9 @@ export const M13: Record<string, LessonContent> = {
           'Choose the appetizer to contrast with it (lighter, acidic, a different protein or vegetarian, a different technique).',
           'Choose the dessert to land gently (fruit, custard or something chilled after a heavy main; something richer after a light one). It should be make-ahead.',
           'Optional fourth course: an amuse-bouche, a soup or a cheese course, only if it adds contrast.',
-          'Run the 8-point checklist, and fix anything that fails by swapping a dish or a technique.',
-          'Sort every component into make-ahead, hold-able or à la minute (11.3), and sketch each plate (11.1).'
+          'Run the 8-point checklist, and fix anything that fails by swapping a dish or a technique. Cue: all 8 points pass with no "well, maybe".',
+          'Sort every component into make-ahead, hold-able or à la minute (11.3), and sketch each plate (11.1).',
+          'Cue: you can describe the shape of the dinner (light to rich to light) in one sentence, and each plate sketch shows where the sauce, garnish and crunch go.'
         ]
       },
       {
@@ -57,7 +58,7 @@ export const M13: Record<string, LessonContent> = {
     },
     checklist: ['Bistro menu designed', 'World Road menu designed', 'Seasonal menu designed', 'All three pass 8/8', 'Components sorted', 'Plates sketched'],
     relatedLessonIds: ['11.3', '11.1', '13.2', '10.1'],
-    recipeIds: [],
+    recipeIds: ['r-salade-verte', 'r-braised-short-ribs', 'r-pomme-puree', 'r-custard-tart'],
     demo: 'Three menus on paper, each passing the 8-point checklist.'
   },
 
@@ -80,14 +81,16 @@ export const M13: Record<string, LessonContent> = {
           'For each menu, run the 13.1 checklist. Note any failures.',
           'Check your skill map. Is every technique in the menu at least "practicing"? Swap any course that depends on a skill you haven\'t touched.',
           'Edit: swap dishes, adjust portions, add a garnish (11.2) or a pairing (11.4).',
-          'Save the final menu and print or export its mise en place list and service timeline.'
+          'Save the final menu and print or export its mise en place list and service timeline.',
+          'Cue: you can explain why each course sits where it does, and every skill on the menu shows at least "Practicing" on your skill map.'
         ]
       },
       {
         heading: 'Until the builder ships (Phase 4)',
         steps: [
           'Do the same thing by hand with the recipe library: filter by season and cuisine, pick a main, then an appetizer and dessert that contrast with it, using the 13.1 rules.',
-          'Write the mise en place list and the timeline (11.3).'
+          'Write the mise en place list and the timeline (11.3).',
+          'Cue: the hand-built menu passes the same 8-point checklist as a generated one.'
         ]
       }
     ],
@@ -110,7 +113,7 @@ export const M13: Record<string, LessonContent> = {
     },
     checklist: ['Theme or ingredients entered', 'Constraints set', 'Two menus generated', 'Both critiqued with the checklist', 'Skill map checked', 'Final menu edited and saved', 'Mise en place list', 'Service timeline'],
     relatedLessonIds: ['13.1', '13.3', '11.3', '11.4'],
-    recipeIds: [],
+    recipeIds: ['r-roast-chicken', 'r-roasted-roots', 'r-apple-tarte-fine'],
     demo: 'Two generated menus, critiqued and edited into your graduation menu.'
   },
 
@@ -131,8 +134,8 @@ export const M13: Record<string, LessonContent> = {
           'Two days before: final menu, shopping list, timeline (13.2). Confirm the guests\' dietary needs.',
           'Day before: shop. Make everything that can be made ahead: stock, braise, dessert, pickles, doughs, vinaigrette, compound butter. Label everything (1.6).',
           'Day of, morning: finish the prep (mise for every course, on trays by course, in the fridge). Set the table. Plan the plates and garnishes.',
-          'Two hours before: set up the stations (1.1), empty the dishwasher and sink, and preheat the oven and holding spots. Put the timeline at the stove and start service mode.',
-          'Service: follow the timeline. Plate each course on warm or chilled plates (11.1), wipe the rims, and send it out. Clear and reset between courses.',
+          'Two hours before: set up the stations (1.1), empty the dishwasher and sink, and preheat the oven and holding spots. Put the timeline at the stove and start service mode. Cue: when guests arrive, every task left on the timeline is cooking, plating or serving. No chopping.',
+          'Service: follow the timeline. Plate each course on warm or chilled plates (11.1), wipe the rims, and send it out. Clear and reset between courses. Cue: hot food steams as it reaches the table, and your station is clear before the next course fires.',
           'After dessert: thank your guests, then break down the kitchen.',
           'Debrief the next day: for each course, planned versus actual time, what was excellent, what to fix. Save it in your notes.'
         ]
@@ -157,9 +160,36 @@ export const M13: Record<string, LessonContent> = {
     },
     checklist: ['Final menu and timeline', 'Day-before prep done', 'Morning mise on trays by course', 'Stations set, sink empty', 'Service mode running', 'Appetizer on time', 'Main on time', 'Dessert on time', 'Kitchen broken down', 'Debrief written'],
     relatedLessonIds: ['13.2', '11.3', '1.1', '1.2'],
-    recipeIds: [],
+    recipeIds: ['r-roast-chicken', 'r-roasted-roots', 'r-apple-tarte-fine', 'r-salade-verte'],
     demo: 'Your graduation dinner.'
   }
 };
 
-export const M13_RECIPES: Recipe[] = [];
+export const M13_RECIPES: Recipe[] = [
+  {
+    id: 'r-apple-tarte-fine',
+    name: 'Apple tarte fine (capstone dessert)',
+    cuisine: 'French',
+    techniques: ['lamination', 'baking', 'make-ahead'],
+    season: ['autumn', 'winter'],
+    difficulty: 'medium',
+    timeMinutes: 60,
+    yield: '4 individual tarts',
+    vegetable: ['apple'],
+    ingredients: [
+      'Rough puff pastry (8.2), 300 g, chilled',
+      'Firm apples (Pink Lady or Honeycrisp), 3, peeled, halved, cored and sliced 2 mm',
+      'Butter, 30 g, melted; sugar, 40 g',
+      'Apricot jam, 2 tbsp, warmed and strained (for glaze)',
+      'Crème fraîche, to serve'
+    ],
+    steps: [
+      'Roll the pastry to 3 mm and cut four 13 cm circles. Prick them all over and chill on a parchment-lined sheet pan for 30 min.',
+      'Fan the apple slices in overlapping circles, leaving a 5 mm border. Brush with butter and sprinkle with sugar.',
+      'Bake at 210 °C for 25–30 min, until the pastry is deep golden and crisp underneath and the apple edges are caramelized.',
+      'Brush with the warm apricot glaze for shine.',
+      'Make-ahead: bake in the afternoon and rewarm 5 min at 180 °C before service. Serve with crème fraîche.'
+    ],
+    provesSkillIds: ['lamination', 'capstone-menu']
+  }
+];

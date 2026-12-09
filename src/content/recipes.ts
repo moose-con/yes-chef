@@ -6,6 +6,82 @@ import { AUTHORED_RECIPES } from './authored';
 
 const MODULE_1_RECIPES: Recipe[] = [
   {
+    id: 'r-first-service',
+    name: 'Your first "service": pan-roasted chicken thighs, lemon rice and a green salad',
+    cuisine: 'French',
+    techniques: ['service', 'mise en place', 'sear'],
+    season: ['autumn', 'winter', 'spring', 'summer'],
+    difficulty: 'easy',
+    timeMinutes: 60,
+    yield: '2–3 servings',
+    protein: 'chicken',
+    vegetable: ['lettuce', 'lemon'],
+    ingredients: [
+      'Bone-in, skin-on chicken thighs, 4–6, salted ahead if possible',
+      'Long-grain rice, 200 g; water, 300 ml; butter, 15 g; zest of 1 lemon',
+      'Lettuce, 100 g; olive oil, 3 tbsp; lemon juice, 1 tbsp; Dijon, ½ tsp',
+      'Neutral oil, 1 tbsp; salt and pepper'
+    ],
+    steps: [
+      'Write the ticket: "Chicken, rice, salad. Plate at 7:00." Work backward: the chicken fires at 6:25, the rice at 6:35, the salad is dressed at 6:58.',
+      'Set up the stations (1.1): oven at 200 °C, plates in a low oven, landing zone by the stove, sink empty.',
+      'At 6:25: sear the thighs skin-side down in an ovenproof skillet over medium, 10–12 min, until the skin is deep golden and releases. Flip and finish in the oven to 80 °C or more, about 15 min.',
+      'At 6:35: rinse the rice, then simmer it covered with the water and a pinch of salt for 12 min. Rest it off the heat 10 min, then fluff with butter and lemon zest.',
+      'Whisk the dressing. At 6:58, dress the salad.',
+      'At 7:00: plate on warm plates, wipe the rims, and call "Service!" Note how close you got to the ticket time.'
+    ],
+    provesSkillIds: ['kitchen-map', 'station-discipline']
+  },
+  {
+    id: 'r-crispy-skin-salmon',
+    name: 'Crispy-skin salmon (fish spatula and thermometer practice)',
+    cuisine: 'French',
+    techniques: ['sear', 'tool fluency'],
+    season: ['spring', 'summer', 'autumn'],
+    difficulty: 'easy',
+    timeMinutes: 20,
+    yield: '2 servings',
+    protein: 'salmon',
+    ingredients: ['Skin-on salmon fillets, 2 × ~160 g, weighed', 'Kosher salt, about 1% of the fish weight (~3 g)', 'Neutral oil, 1 tbsp', 'Lemon; chives'],
+    steps: [
+      'Weigh the fish on the scale and weigh out 1% salt. Pat the skin bone-dry with the back of the knife and paper towels, then salt it.',
+      'Heat a stainless skillet over medium-high until the oil shimmers.',
+      'Lay the fillets skin-side down, away from you, and press them flat with the fish spatula for 10 s.',
+      'Cook 4–6 min without moving them, until the skin is crisp and the flesh is opaque two-thirds of the way up.',
+      'Slide the fish spatula under in one motion and flip. Probe the center: pull at 50–52 °C.',
+      'Clear the board with the bench scraper. Serve skin-side up with lemon and chives.'
+    ],
+    provesSkillIds: ['tool-fluency']
+  },
+  {
+    id: 'r-batch-chili',
+    name: 'Big-batch chili, cooled and stored safely',
+    cuisine: 'American',
+    techniques: ['stew', 'food safety', 'cooling'],
+    season: ['autumn', 'winter'],
+    difficulty: 'easy',
+    timeMinutes: 150,
+    yield: '8 servings',
+    protein: 'beef',
+    vegetable: ['onion', 'pepper', 'tomato'],
+    ingredients: [
+      'Ground beef, 1 kg (raw: own board, own tongs)',
+      'Onions, 2; bell peppers, 2; garlic, 4 cloves',
+      'Chili powder, 3 tbsp; cumin, 2 tsp; oregano, 1 tsp',
+      'Crushed tomatoes, 800 g; kidney beans, 2 × 400 g cans, drained',
+      'Ice bath; shallow containers; tape and a Sharpie'
+    ],
+    steps: [
+      'Prep the vegetables first on a clean board, then the raw beef last. Wash and sanitize the board and knife after the beef.',
+      'Brown the beef in batches, then soften the vegetables and toast the spices. Add the tomatoes and beans and simmer 1 h.',
+      'Check the temperature before serving: it should be above 60 °C on the stove. Leftovers sitting out start their 2-hour clock now.',
+      'To cool: split the chili into shallow containers (5 cm deep) and set them in an ice bath, stirring, until below 21 °C. That must happen within 2 hours.',
+      'Label with the name and date, and refrigerate (at or below 4 °C). Use within 4 days, or freeze.',
+      'To reheat: bring it to 74 °C, checked with the thermometer.'
+    ],
+    provesSkillIds: ['kitchen-safety']
+  },
+  {
     id: 'r-mise-chicken-pan-sauce',
     name: 'Chicken breast with mushroom–shallot pan sauce (mise en place drill)',
     cuisine: 'French',

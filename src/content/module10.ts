@@ -19,14 +19,16 @@ export const M10: Record<string, LessonContent> = {
           'Make a simple, deliberately under-seasoned soup, for example a tomato soup or a blended vegetable soup with no salt.',
           'Pour 5 small cups. Leave cup 1 plain. Add a pinch of salt to cup 2, a few drops of lemon or vinegar to cup 3, a drop of fish sauce or soy (umami) to cup 4, and a tiny pinch of sugar to cup 5.',
           'Taste each against the plain cup, and write one word for each change.',
-          'Now season the remaining soup in steps, tasting between each: salt, then acid, then umami, then fat (a swirl of olive oil or cream). Stop when it tastes complete.'
+          'Now season the remaining soup in steps, tasting between each: salt, then acid, then umami, then fat (a swirl of olive oil or cream). Stop when it tastes complete.',
+          'Cue: a balanced soup tastes more like tomato, not like lemon or salt. When you can taste one specific addition, you have gone a step too far.'
         ]
       },
       {
         heading: 'Fix-it practice',
         steps: [
           'Have a friend or family member over-salt, over-sour or over-spice a small portion of a dish without telling you which.',
-          'Diagnose the problem by taste alone, then fix it using the lever table.'
+          'Diagnose the problem by taste alone, then fix it using the lever table.',
+          'Cue: after the fix you cannot taste the correction itself (no lemon, no sugar), only a dish that tastes finished.'
         ]
       }
     ],
@@ -49,7 +51,7 @@ export const M10: Record<string, LessonContent> = {
     },
     checklist: ['Five-cup tasting done', 'Wrote one word per lever', 'Seasoned the soup in steps', 'Fix-it practice (blind)', 'Stocked a finishing kit', 'Adjusted a dinner with two levers'],
     relatedLessonIds: ['10.2', '9.2', '3.3', '12.6'],
-    recipeIds: [],
+    recipeIds: ['r-roasted-tomato-soup'],
     demo: 'The five-cup tasting.'
   },
 
@@ -72,14 +74,15 @@ export const M10: Record<string, LessonContent> = {
           'Season from about 20–30 cm above the food, so the salt falls evenly instead of in clumps.',
           'Taste with a clean spoon every time. Use a cup of tasting spoons, or wash and dry as you go. Never double-dip.',
           'Season in small steps: add, stir, wait a few seconds, taste. Salt takes a moment to dissolve and register.',
-          'Taste on the actual bite. Taste the sauce with the meat it goes on, and the dressing on a leaf.'
+          'Taste on the actual bite. Taste the sauce with the meat it goes on, and the dressing on a leaf.',
+          'Cue: properly salted food tastes more like itself, not salty. The moment you notice salt, you are one pinch past.'
         ]
       },
       {
         heading: 'The calibration drill',
         steps: [
           'Weigh 1 L of water into each of three pots and salt them to 0.5%, 1% and 2% (5, 10 and 20 g). Taste them warm.',
-          'Learn what each tastes like: under-seasoned soup, seasoned soup and pasta water, and brine.',
+          'Learn what each tastes like: under-seasoned soup, seasoned soup and pasta water, and brine. Cue: 0.5% tastes flat, 1% tastes like a good broth, and 2% makes you reach for water.',
           'Weigh how much your three-finger pinch and a level teaspoon of your salt actually weigh. Write it on your salt container.'
         ]
       }
@@ -104,7 +107,7 @@ export const M10: Record<string, LessonContent> = {
     },
     checklist: ['Salt cellar by the stove', 'Three-pot calibration', 'Weighed your pinch and teaspoon', 'Dry-brined a protein', 'Seasoned a dish in 4+ layers', 'Tasted with a clean spoon every time'],
     relatedLessonIds: ['10.1', '3.2', '7.3', '1.3'],
-    recipeIds: [],
+    recipeIds: ['r-chicken-soup-layers'],
     demo: 'The three-pot salt calibration.'
   },
 
@@ -218,6 +221,57 @@ export const M10: Record<string, LessonContent> = {
 };
 
 export const M10_RECIPES: Recipe[] = [
+  {
+    id: 'r-roasted-tomato-soup',
+    name: 'Roasted tomato soup (the five-cup tasting base)',
+    cuisine: 'Modern',
+    techniques: ['roast', 'purée', 'flavor balance'],
+    season: ['summer', 'autumn'],
+    difficulty: 'easy',
+    timeMinutes: 60,
+    yield: '~1.2 L (4 bowls plus 5 tasting cups)',
+    vegetable: ['tomato', 'onion', 'garlic'],
+    ingredients: [
+      'Ripe tomatoes, 1.2 kg, halved; onion, 1, quartered; garlic, 4 cloves',
+      'Olive oil, 3 tbsp; water or stock, 400 ml',
+      'Unsalted to start. For balancing: salt, lemon or sherry vinegar, fish sauce or soy, a pinch of sugar, cream or good olive oil'
+    ],
+    steps: [
+      'Roast the tomatoes, onion and garlic with the oil at 220 °C for 35–40 min, until blistered and caramelized at the edges.',
+      'Blend with the water or stock until smooth, then pass through a sieve. Do not salt yet.',
+      'Pour 5 tasting cups and run the five-cup tasting (10.1).',
+      'Season the rest in steps: salt, then acid, then umami, then fat, tasting between each.',
+      'Stop when it tastes finished, and write down exactly what you added.'
+    ],
+    provesSkillIds: ['flavor-balance']
+  },
+  {
+    id: 'r-chicken-soup-layers',
+    name: 'Chicken and vegetable soup, seasoned in layers',
+    cuisine: 'French',
+    techniques: ['seasoning', 'simmer', 'dry brine'],
+    season: ['autumn', 'winter'],
+    difficulty: 'easy',
+    timeMinutes: 75,
+    yield: '4 bowls',
+    protein: 'chicken',
+    vegetable: ['onion', 'carrot', 'celery', 'leek'],
+    ingredients: [
+      'Chicken thighs, boneless, 500 g, salted at 1% 1 h ahead (layer 1)',
+      'Mirepoix, small dice, 300 g; leek, sliced, 1',
+      'Chicken stock, 1.5 L (unsalted)',
+      'Small pasta or rice, 80 g',
+      'Salt, lemon, parsley, flaky salt'
+    ],
+    steps: [
+      'Layer 1: salt the chicken ahead.',
+      'Layer 2: sweat the mirepoix and leek in a little butter with a pinch of salt until soft. Taste a piece.',
+      'Layer 3: add the stock and chicken. Simmer 25 min, then shred the chicken. Season the broth until it tastes like a good soup, not salty.',
+      'Layer 4: cook the pasta in the soup and taste again. The pasta absorbs salt, so adjust.',
+      'Layer 5: finish each bowl with parsley, a few drops of lemon and a pinch of flaky salt. Log each step in your notes.'
+    ],
+    provesSkillIds: ['seasoning']
+  },
   {
     id: 'r-beurre-blanc-fish',
     name: 'Beurre blanc on pan-seared white fish',

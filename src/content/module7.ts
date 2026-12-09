@@ -19,14 +19,16 @@ export const M7: Record<string, LessonContent> = {
         steps: [
           'Check the ingredients. Dried should be only "durum wheat semolina" and water. Egg pasta lists eggs.',
           'Look for "bronze-die" (trafilata al bronzo) and a matte, slightly rough surface.',
-          'Note the cooking time, then plan to pull 1–2 minutes early to finish in the sauce (7.3).'
+          'Note the cooking time, then plan to pull 1–2 minutes early to finish in the sauce (7.3).',
+          'Cue: bronze-die pasta looks matte and feels slightly rough, like fine sandpaper. Teflon-die pasta is shiny and smooth.'
         ]
       },
       {
         heading: 'Pairing exercise',
         steps: [
           'For each of five sauces (aglio e olio, ragù bolognese, pesto, a chunky sausage sauce, butter and parmesan), write the pasta shape you would choose, dried or fresh, and why.',
-          'Check yourself against the rules above.'
+          'Check yourself against the rules above.',
+          'Cue: when you cook it with the right shape, the sauce clings to every piece and nothing is left pooled in the bowl.'
         ]
       }
     ],
@@ -47,9 +49,9 @@ export const M7: Record<string, LessonContent> = {
       pass: 'All five pairings defended correctly.',
       fail: 'Two or more mismatches, or no reasoning given.'
     },
-    checklist: ['Read a pasta label', 'Bought one bronze-die pasta', 'Five-sauce pairing exercise', 'Spaghetti vs rigatoni tasting'],
+    checklist: ['Read a pasta label', 'Bought one bronze-die pasta', 'Five-sauce pairing exercise', 'Wrote a one-sentence reason for each', 'Cooked one sauce with two shapes', 'Spaghetti vs rigatoni tasting notes'],
     relatedLessonIds: ['7.2', '7.3', '12.2'],
-    recipeIds: [],
+    recipeIds: ['r-pomodoro-two-shapes'],
     demo: 'The pairing exercise and a two-shape tasting.'
   },
 
@@ -207,6 +209,26 @@ export const M7: Record<string, LessonContent> = {
 };
 
 export const M7_RECIPES: Recipe[] = [
+  {
+    id: 'r-pomodoro-two-shapes',
+    name: 'Sugo di pomodoro on two shapes (spaghetti vs rigatoni)',
+    cuisine: 'Italian',
+    techniques: ['pasta choice', 'cook pasta', 'tomato sauce'],
+    season: ['summer', 'autumn', 'winter'],
+    difficulty: 'easy',
+    timeMinutes: 40,
+    yield: '4 small tasting portions',
+    vegetable: ['tomato', 'garlic', 'basil'],
+    ingredients: ['Whole peeled tomatoes, 800 g can, crushed by hand', 'Olive oil, 4 tbsp; garlic, 2 cloves, smashed', 'Basil, a few leaves; salt', 'Bronze-die spaghetti, 150 g, and rigatoni, 150 g', 'Parmigiano to finish'],
+    steps: [
+      'Warm the oil and garlic gently until the garlic is pale gold, then add the tomatoes and a pinch of salt.',
+      'Simmer 20–25 min, until the oil glistens on the surface and the sauce is thick enough to hold a line drawn with a spoon. Add the basil and remove the garlic.',
+      'Cook the two shapes in separate pots of 1% salted water, pulling each 1–2 min early.',
+      'Finish each in half the sauce with a splash of pasta water, tossing 1 min until glossy.',
+      'Taste side by side and note which shape carries the sauce better, and why.'
+    ],
+    provesSkillIds: ['pasta-choice']
+  },
   {
     id: 'r-tagliatelle',
     name: 'Fresh egg tagliatelle with butter and parmesan',

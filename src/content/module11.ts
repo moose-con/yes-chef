@@ -57,7 +57,7 @@ export const M11: Record<string, LessonContent> = {
     },
     checklist: ['Plates warmed', 'Sketched the plate', 'Purée swoosh or quenelle', 'Odd numbers', 'Height', 'Negative space', 'Sauce under or beside', 'Rims wiped', 'Three-ways photos'],
     relatedLessonIds: ['11.2', '11.3', '9.3', '1.1'],
-    recipeIds: [],
+    recipeIds: ['r-pork-chop-cider-sauce', 'r-pomme-puree', 'r-carrot-ten-ways'],
     demo: 'One dish plated three ways.'
   },
 
@@ -133,7 +133,8 @@ export const M11: Record<string, LessonContent> = {
           'Set the service times. For example: appetizer 7:00, main 7:40, dessert 8:30.',
           'For each à la minute item, work backward: plate time, minus rest, minus cook, minus preheat, gives the fire time. For example: main plated 7:40, steak rests 7:32–7:40, sears 7:24–7:32, pan preheats 7:20.',
           'Merge everything into a single timeline on one sheet, in time order, including "plates into the low oven", "reheat purée" and "clear appetizer plates".',
-          'Tape it at eye level by the stove. Tick each line as it happens.'
+          'Tape it at eye level by the stove. Tick each line as it happens.',
+          'Cue: someone else could run the dinner from your sheet alone.'
         ]
       },
       {
@@ -141,7 +142,8 @@ export const M11: Record<string, LessonContent> = {
         steps: [
           'Pick two dishes you have already mastered (for example the salade verte, then the pork chop with pan sauce, purée and glazed carrots).',
           'Do all make-ahead work in the afternoon. Write the timeline.',
-          'Serve on the clock and note where you were early or late.'
+          'Serve on the clock and note where you were early or late.',
+          'Cue: between courses the board is clear, the sink is empty, and the next course\'s mise is already at the stove.'
         ]
       }
     ],
@@ -165,7 +167,7 @@ export const M11: Record<string, LessonContent> = {
     },
     checklist: ['Sorted components into three buckets', 'Set service times', 'Worked fire times backward', 'Single-sheet timeline at the stove', 'Alarms set', 'Two-course service run', 'Actual vs planned times logged', 'Debriefed'],
     relatedLessonIds: ['1.1', '1.2', '13.1', '13.3'],
-    recipeIds: [],
+    recipeIds: ['r-salade-verte', 'r-pork-chop-cider-sauce', 'r-pomme-puree'],
     demo: 'A two-course practice service.'
   },
 
@@ -187,14 +189,16 @@ export const M11: Record<string, LessonContent> = {
         steps: [
           'Pour two very different wines (or a crisp lager and a dark stout, or two non-alcoholic options): one high-acid and light, one rich with tannin.',
           'Taste each alone. Then taste each with four bites: a lemony salad, a piece of steak, a square of dark chocolate and a spicy bite.',
-          'Note what each pairing did: better, worse or neutral, and why, using the principles above.'
+          'Note what each pairing did: better, worse or neutral, and why, using the principles above.',
+          'Cue: a good pairing makes both taste better (the wine fruitier, the food more like itself). A bad one makes the wine taste metallic, bitter, thin or hot.'
         ]
       },
       {
         heading: 'Pair a menu',
         steps: [
           'For a three-course menu, choose one drink per course using weight, acid, tannin and sweetness.',
-          'Write one line explaining each choice.'
+          'Write one line explaining each choice.',
+          'Cue: each pairing has a reason you can say in one breath (weight, acid, tannin, sweetness or region).'
         ]
       }
     ],
@@ -217,7 +221,7 @@ export const M11: Record<string, LessonContent> = {
     },
     checklist: ['Two contrasting drinks', 'Four-bite tasting', 'Noted better or worse and why', 'Paired a three-course menu', 'One-line justifications'],
     relatedLessonIds: ['11.3', '13.1', '10.1'],
-    recipeIds: [],
+    recipeIds: ['r-salade-verte', 'r-reverse-sear-steak', 'r-custard-tart'],
     demo: 'The two-drink, four-bite tasting.'
   }
 };
