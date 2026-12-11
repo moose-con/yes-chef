@@ -52,4 +52,4 @@ launchctl setenv OLLAMA_ORIGINS "https://moose-con.github.io"   # then quit and 
 tailscale serve --bg 11434                                       # prints https://<machine>.<tailnet>.ts.net
 ```
 
-Then put that https address in **Settings → Capstone AI** and tap **Test**. Ollama addresses are saved per device and don't sync. A typical setup: the Mac uses `http://localhost:11434` (Chrome) with the ts.net address as backup, and the iPhone uses the ts.net address. The full step-by-step is in the app under **Settings → Home AI machine setup checklist**. If it returns 403 behind `tailscale serve`, also set `OLLAMA_HOST=0.0.0.0` the same way and restart Ollama.
+Then put that https address in **Settings → Capstone AI** and tap **Test**. Ollama addresses are saved per device and don't sync. A typical setup: the Mac uses `http://localhost:11434` (Chrome) with the ts.net address as backup, and the iPhone uses the ts.net address. If it returns 403 behind `tailscale serve`, also set `OLLAMA_HOST=0.0.0.0` the same way and restart Ollama.

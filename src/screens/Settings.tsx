@@ -7,7 +7,6 @@ import { resetProgress } from '../lib/defaults';
 import { courseStats, withSettings } from '../lib/progress';
 import { go, href } from '../lib/router';
 import type { Settings as S } from '../types';
-import { SETUP_COUNT } from '../content/setup';
 
 export function Settings() {
   const { progress, update, replace, saveError, sync } = useStore();
@@ -76,13 +75,6 @@ export function Settings() {
           Guided: lessons open once the skills they build on are at least “Practicing”, like a real school. Free: everything is open.
         </p>
       </section>
-
-      <a className="card setup-link" href={href('setup')}>
-        <strong>Home AI machine setup checklist</strong>
-        <span className="small muted">
-          {(progress.settings.setupDone ?? []).length} of {SETUP_COUNT} done: Ollama, Tailscale, iPhone install
-        </span>
-      </a>
 
       <InstallSettings />
 
@@ -240,8 +232,7 @@ function AiSettings() {
       <p className="small muted">
         {ios
           ? 'On the iPhone, use the https://…ts.net address from tailscale serve. iOS blocks plain http:// addresses (like http://100.x.x.x:11434) from this app.'
-          : 'On the Mac that runs Ollama, http://localhost:11434 works in Chrome (allow the one-time “access other apps and services on this device” prompt). In Safari, or on another computer, use the https://…ts.net address.'}{' '}
-        Step-by-step: <a href={href('setup')}>the home AI machine checklist</a>.
+          : 'On the Mac that runs Ollama, http://localhost:11434 works in Chrome (allow the one-time “access other apps and services on this device” prompt). In Safari, or on another computer, use the https://…ts.net address.'}
       </p>
     </section>
   );
